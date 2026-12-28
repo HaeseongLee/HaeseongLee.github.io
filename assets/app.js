@@ -66,7 +66,7 @@ function metrics(){
  {num:sorted.length,label:"All Publications",detail:counts.intl+" international · "+counts.domestic+" domestic",href:"publications.html"},
  {num:counts.intl,label:"International Papers",detail:tr("학술지 "+counts.journals+" · 학회 "+counts.conference,counts.journals+" journals · "+counts.conference+" conf."),href:"publications.html?scope=international"},
  {num:counts.first,label:"First Author",detail:tr("국제 논문 기준","International papers"),href:"publications.html?scope=international&role=first"},
- {num:counts.corresponding,label:"Co-corresponding",detail:tr("국제 논문 기준","International papers"),href:"publications.html?scope=international&role=corresponding"},
+ {num:counts.corresponding,label:"Corresponding",detail:tr("국제 논문 기준","International papers"),href:"publications.html?scope=international&role=corresponding"},
  {num:d.projects.length,label:"R&D Projects",detail:tr("정부·산학 연구","Government & industry"),href:"projects.html"},
  {num:d.awards.length,label:"Academic Awards",detail:tr("최우수 논문상 등","Best paper recognition"),href:"publications.html#awards"},
  {num:d.patents.length,label:"Registered Patent",detail:tr("대한민국","Republic of Korea"),href:"publications.html#patents"}
