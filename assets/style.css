@@ -573,9 +573,8 @@ body[data-page="publications"] .pub-content{grid-template-columns:minmax(0,1fr) 
 body[data-page="publications"] .pub-actions .paper-links{display:contents}
 body[data-page="publications"] .pub-actions .mini-link{width:112px;box-sizing:border-box;min-height:26px;padding:3px 5px;font-size:11.5px;line-height:1.35;white-space:normal}
 .pub-category-overview{grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,.50fr)}
-.pub-category-item[data-category-card="patent"]{background:#dee6ef;border-left:1px solid #cbd6e3}
-.pub-category-item[data-category-card="patent"]:hover{background:#d6e0eb}
-.pub-category-item[data-category-card="patent"].active{background:#cbd8e8;box-shadow:inset 0 -2px #284d7b}
+.pub-category-item[data-category-card="domestic"]{border-right:0}
+.pub-category-item[data-category-card="patent"]{border-left:2px solid #aebccc}
 .pub-category-item[data-category-card="patent"] .pub-category-primary{justify-content:center}
 @media(max-width:820px){
   body[data-page="publications"] .pub-content{grid-template-columns:minmax(0,1fr)}
@@ -613,3 +612,10 @@ body[data-page="index"] .metric small{font-size:.74rem}
   body[data-page="index"] .metric:nth-child(2n+1){border-right:0}
   body[data-page="index"] .metric:nth-last-child(-n+2){border-bottom:0}
 }
+
+/* A quieter hierarchy for research titles without changing the publication list. */
+body[data-page="research"] .research-topic h2{font-size:25px}
+body[data-page="research"] .related-list .related-paper-title{font-size:14px}
+body[data-page="research"] .research-figure figcaption h3{font-size:16px}
+body[data-page="research"] .research-video-grid .media-info h3{font-size:14px}
+@media(max-width:580px){body[data-page="research"] .research-topic h2{font-size:22px}}
