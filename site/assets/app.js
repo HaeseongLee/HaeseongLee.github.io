@@ -86,7 +86,7 @@ function credo(full=false){
   return '<div class="credo'+(full?' credo-full':'')+'" lang="ko"><p>'+statement+'</p></div>';
 }
 function home(){
-  $("main").innerHTML='<section class="profile-section"><div class="wrap profile-grid"><div class="profile-copy"><div class="profile-identity">'+(p.portrait?'<img class="portrait" src="'+safe(p.portrait)+'" alt="Haeseong Lee">':"")+'<div class="identity-text"><div class="name-line"><h1>'+esc(p.name)+'</h1><span>'+esc(p.nameKo)+'</span></div><p class="profile-affiliation">'+esc(t(p.affiliation))+'</p><p class="profile-position">'+esc(t(p.role))+'</p></div></div><p class="intro-copy">'+esc(t(p.bio))+'</p>'+credo(false)+'<div class="research-inline">'+d.topics.slice(0,3).map(x=>il("research.html#"+x.id,x.subtitle,"keyword")).join("")+'</div></div><aside class="career-panel" aria-label="Appointments and education">'+career()+profileButtons()+'</aside></div></section><section class="snapshot"><div class="wrap"><div class="snapshot-heading"><h2>'+esc("Publications Highlights")+'</h2><p>'+esc(tr(cvDate()+" CV 기준","As of "+cvDate()))+'</p></div>'+metrics()+'<p class="metric-note">'+esc(tr("CV 수록 국제 논문 기준(게재 확정 포함), 심사 중 논문 제외. 국내 논문 "+counts.domestic+"편은 별도 집계.","International count includes CV-listed and accepted papers, excludes manuscripts under revision. "+counts.domestic+" domestic papers counted separately."))+'</p></div></section><section class="content-section selected"><div class="wrap">'+section("Selected Publications",tr("제1저자 및 공동교신저자 논문과 수상 실적을 중심으로 선정","Representative first- and co-corresponding-author papers, including award-winning work"),il("publications.html",tr("전체 논문 "+d.publications.length+"편","All "+d.publications.length+" papers"),"button outline"))+'<div class="feature-grid">'+d.featured.map(paper).filter(Boolean).map(feature).join("")+'</div></div></section><section class="content-section record-section"><div class="wrap record-grid"><div class="record-projects">'+section("Selected R&D Projects","",il("projects.html",tr("전체 "+d.projects.length+"건","All "+d.projects.length+" projects")))+'<div class="project-list">'+d.featuredProjects.map(id=>d.projects.find(x=>x.id===id)).filter(Boolean).map(projectRow).join("")+'</div></div><div class="record-awards">'+section("Honors & Patent","",il("publications.html#awards","View awards"))+'<div>'+d.awards.map(awardRow).join("")+d.patents.map(patentRow).join("")+'</div></div></div></section>';
+  $("main").innerHTML='<section class="profile-section"><div class="wrap profile-grid"><div class="profile-copy"><div class="profile-identity">'+(p.portrait?'<img class="portrait" src="'+safe(p.portrait)+'" alt="Haeseong Lee">':"")+'<div class="identity-text"><div class="name-line"><h1>'+esc(p.name)+' <span class="name-ko" lang="ko">'+esc(p.nameKo)+'</span></h1></div><p class="profile-affiliation">'+esc(t(p.affiliation))+'</p><p class="profile-position">'+esc(t(p.role))+'</p></div></div><p class="intro-copy">'+esc(t(p.bio))+'</p>'+credo(false)+'<div class="research-inline">'+d.topics.slice(0,3).map(x=>il("research.html#"+x.id,x.subtitle,"keyword")).join("")+'</div></div><aside class="career-panel" aria-label="Appointments and education">'+career()+profileButtons()+'</aside></div></section><section class="snapshot"><div class="wrap"><div class="snapshot-heading"><h2>'+esc("Publications Highlights")+'</h2><p>'+esc(tr(cvDate()+" CV 기준","As of "+cvDate()))+'</p></div>'+metrics()+'<p class="metric-note">'+esc(tr("CV 수록 국제 논문 기준(게재 확정 포함), 심사 중 논문 제외. 국내 논문 "+counts.domestic+"편은 별도 집계.","International count includes CV-listed and accepted papers, excludes manuscripts under revision. "+counts.domestic+" domestic papers counted separately."))+'</p></div></section><section class="content-section selected"><div class="wrap">'+section("Selected Publications",tr("제1저자 및 공동교신저자 논문과 수상 실적을 중심으로 선정","Representative first- and co-corresponding-author papers, including award-winning work"),il("publications.html",tr("전체 논문 "+d.publications.length+"편","All "+d.publications.length+" papers"),"button outline"))+'<div class="feature-grid">'+d.featured.map(paper).filter(Boolean).map(feature).join("")+'</div></div></section><section class="content-section record-section"><div class="wrap record-grid"><div class="record-projects">'+section("Selected R&D Projects","",il("projects.html",tr("전체 "+d.projects.length+"건","All "+d.projects.length+" projects")))+'<div class="project-list">'+d.featuredProjects.map(id=>d.projects.find(x=>x.id===id)).filter(Boolean).map(projectRow).join("")+'</div></div><div class="record-awards">'+section("Honors & Patent","",il("publications.html#awards","View awards"))+'<div>'+d.awards.map(awardRow).join("")+d.patents.map(patentRow).join("")+'</div></div></div></section>';
 }
 function pubCard(x){
   return '<article class="publication" id="'+esc(x.id)+'"><div class="pub-venue"><strong>'+esc(x.abbr)+'</strong><span>'+esc(label(kinds,x.kind))+'</span></div><div class="pub-content"><div class="pub-main"><div class="pub-tags">'+roleBadge(x)+statBadge(x)+awardBadge(x)+(x.yearNote?'<span class="year-note">'+esc(t(x.yearNote))+'</span>':"")+'</div><h3>'+esc(x.title)+'</h3><p class="pub-authors">'+boldAuthors(x)+'</p><p class="pub-citation">'+esc(x.venue)+' · '+x.year+'</p>'+(x.award?'<p class="pub-award">'+esc(x.award)+'</p>':"")+'</div><div class="pub-actions">'+links(x,false)+'<button class="mini-link copy-btn" data-cite="'+esc(x.id)+'" type="button">'+esc(tr("인용정보 복사","Copy citation"))+'</button></div></div></article>';
@@ -221,60 +221,71 @@ function about(){
   const subline=s=>s?'<p class="cv-subline">'+s+'</p>':"";
   const education=newest(p.career.filter(x=>x.type==="education"));
   const employment=newest(p.career.filter(x=>x.type==="employment"));
-  const teaching=newest(d.activities.filter(x=>x.homeRole||x.showHome));
-  const professional=newest(d.activities.filter(x=>!x.homeRole&&!x.showHome));
+
   const contact='<div class="cv-contact-grid"><div>'+esc(english(p.affiliation).split(" · ")[0])+'<br>'+esc(english(p.affiliation).split(" · ").slice(1).join(" · "))+'</div><div><p><em>E-mail:</em> '+plainLink("mailto:"+p.email,p.email)+'</p><p><em>Web:</em> '+plainLink("https://haeseonglee.github.io/","haeseonglee.github.io")+'</p><p><em>ORCID:</em> '+plainLink(p.orcid,orcidId)+'</p><p><em>Scopus ID:</em> '+plainLink(p.scopus,scopusId)+'</p></div></div>';
   const educationRows=education.map(x=>{
     const inst=esc(english(x.homeInstitution||x.institution)),aff=esc(english(x.homeAffiliation));
     const details=[];
-    if(x.thesis)details.push('Dissertation: '+plainLink(x.url,x.thesis));
+    if(x.thesis)details.push('Thesis: '+plainLink(x.url,x.thesis));
     if(x.detail){let detail=english(x.detail);if(x.labName)detail=detail.replace(" · "+x.labName,"");details.push(esc(detail));}
-    if(x.labName)details.push('Lab: '+plainLink(x.labUrl,x.labName));
-    const degree=english(x.position);
+    const degree=english(x.position).replace(/^(B\.S\.|Ph\.D\.) in .+$/,"$1");
     return dated(esc(degree),x.period,subline(inst+(aff&&!degree.includes(english(x.homeAffiliation))?' · '+aff:""))+(details.length?'<ul class="cv-detail-list">'+details.map(s=>'<li>'+s+'</li>').join("")+'</ul>':""));
   }).join("");
-  const empRows=employment.map(x=>dated(esc(english(x.position)),x.period,subline(esc(english(x.homeInstitution||x.institution))+(x.homeAffiliation?' · '+esc(english(x.homeAffiliation)):"")))).join("");
-  const researchRows=employment.map((x,i)=>dated(esc(english(x.position)),x.period,subline(esc(english(x.homeInstitution||x.institution))+(x.homeAffiliation?' · '+esc(english(x.homeAffiliation)):""))+(i===0?'<p class="cv-research-description">'+esc(english(p.bio).replace(/^Haeseong Lee, Ph\.D\., develops /,"Research on ").replace(/Research on contact-aware perception and control methods for robotic manipulation under uncertainty\./,"Contact-aware perception and control for robotic manipulation under uncertainty.").replace("His research integrates","Integrates"))+'</p>':""))).join("")+
-    education.filter(x=>x.thesis).map(x=>{
-      const selected=sorted.filter(y=>y.role==="first"&&y.scope==="international"&&y.year<=sortDate(x.period)/100&&["estimation","contact"].some(k=>(y.topics||[]).includes(k))).slice(0,3);
-      return dated("Doctoral Research",x.period,subline((x.labName?plainLink(x.labUrl,x.labName)+" · ":"")+esc(english(x.homeInstitution||x.institution)))+
-        (selected.length?'<ul class="cv-detail-list">'+selected.map(y=>'<li>'+plainLink(pURL(y),english(y.title))+' ('+esc(y.year)+')</li>').join("")+'</ul>':""));
-    }).join("");
-  const teachingRows=teaching.map(x=>dated(esc(english(x.homeRole||x.title)),x.period,subline([english(x.homeInstitution||x.organization),english(x.homeCourse)].filter(Boolean).map(esc).join(" · ")))).join("");
-  const authors=x=>esc(x.cvAuthors||english(x.authors)).replace(/Haeseong Lee|H\. Lee/g,'<strong>$&</strong>');
+  // One chronology for employment, research and teaching. The degree itself remains in Education.
+  const experiences=[
+    ...employment.map((x,i)=>({period:x.period,title:english(x.position),institution:english(x.homeInstitution||x.institution)+(x.homeAffiliation?" · "+english(x.homeAffiliation):""),description:i===0?english(p.bio).replace(/^Haeseong Lee, Ph\.D\., develops /,"Research on ").replace("His research integrates","Integrates"):""})),
+    ...education.filter(x=>x.thesis).map(x=>({period:x.period,title:"Doctoral Research",institution:[english(x.labName),english(x.homeInstitution||x.institution)].filter(Boolean).join(" · "),description:"Search trajectory design and contact-state estimation for dual-manipulator assembly."})),
+    ...d.activities.map(x=>({period:x.period,title:english(x.homeRole||x.title),institution:[english(x.homeInstitution||x.organization),english(x.homeCourse)].filter(Boolean).join(" · ")}))
+  ];
+  const seenExperience=new Set();
+  const experienceRows=newest(experiences).filter(x=>{const key=[x.title,x.institution,english(x.period)].join("|").toLowerCase();if(seenExperience.has(key))return false;seenExperience.add(key);return true;}).map(x=>dated(esc(x.title),x.period,subline(esc(x.institution))+(x.description?'<p class="cv-research-description">'+esc(x.description)+'</p>':""))).join("");
+  // IEEE-style initials + surname, preserving all available authors for an academic CV.
+  const ieeeName=name=>{
+    const words=name.trim().split(/\s+/),surname=words.pop()||"";
+    const initials=words.map(w=>w.includes(".")?w:w.split("-").map(part=>part?part.charAt(0).toUpperCase()+".":"").join("-")).join(" ");
+    return [initials,surname].filter(Boolean).join(" ");
+  };
+  const cvAuthorNames=x=>(x.cvAuthors||english(x.authors)).split(",").map(s=>s.trim()).filter(Boolean);
+  const ownName=s=>/^(?:Haeseong Lee|H\.\s*Lee)$/i.test(s);
+  const cvAuthorTokens=x=>cvAuthorNames(x).map(name=>{
+    const shortened=/\s+et al\.?$/i.test(name),base=name.replace(/\s+et al\.?$/i,"");
+    const formatted=ieeeName(base);
+    const marker=(x.cvCorrespondingAuthors||[]).includes(base)||(x.role==="corresponding"&&ownName(base))?"*":"";
+    const cofirst=(x.cvCoFirstAuthors||[]).includes(base)?"†":"";
+    const body=esc(formatted)+(marker||cofirst?'<sup class="cv-author-marker">'+esc(marker+cofirst)+'</sup>':"");
+    return (ownName(base)?'<strong>'+body+'</strong>':body)+(shortened?" et al.":"");
+  });
+  const authors=x=>{const names=cvAuthorTokens(x);return names.length<2?names.join(""):names.length===2?names.join(" and "):names.slice(0,-1).join(", ")+", and "+names.at(-1);};
+  const hasOwnAuthor=x=>cvAuthorNames(x).some(name=>ownName(name.replace(/\s+et al\.?$/i,"")));
   const pub=(x,idx,label)=>{
     const award=d.awards.find(y=>y.paperId===x.id);
-    const notes=[x.status==="accepted"?"Accepted":"",x.role==="first"?"First author":x.role==="corresponding"?"Co-corresponding author":"",award?english(award.title):""].filter(Boolean);
+    const notes=[x.status==="accepted"?"Accepted":"",x.role==="first"?"First author":"",award?english(award.title):"",x.role==="corresponding"&&!hasOwnAuthor(x)?"H. Lee*: corresponding author (author list abbreviated)":"",].filter(Boolean);
     return '<li class="cv-citation"><span class="cv-citation-number">['+label+idx+']</span><div>'+authors(x)+', “'+plainLink(pURL(x),x.cvTitle||english(x.title))+',” <em>'+esc(x.cvVenue||english(x.venue))+'</em>, '+esc(x.year)+'.'+(notes.length?' <span class="cv-citation-note">('+notes.map(esc).join("; ")+')</span>':"")+'</div></li>';
   };
   const pubGroup=(title,scope,kind,label)=>{
     const records=sorted.filter(x=>x.scope===scope&&x.kind===kind);
     return records.length?'<div class="cv-pub-group"><h3>'+esc(title)+'</h3><ol class="cv-citations">'+records.map((x,i)=>pub(x,records.length-i,label)).join("")+'</ol></div>':"";
   };
-  const pubs=pubGroup("International Journals","international","journal","J")+
+  const pubs='<p class="cv-author-key">(*: Corresponding author, †: Co-first authors)</p>'+pubGroup("International Journals","international","journal","J")+
     pubGroup("International Conferences","international","conference","C")+
     pubGroup("Domestic Journals (in Korean)","domestic","journal","DJ")+
     pubGroup("Domestic Conferences (in Korean)","domestic","conference","DC")+
     (d.publications.some(x=>x.cvTranslation)?'<p class="cv-translation-note">English titles and romanized author names are provided for Korean-language records where official English metadata is unavailable.</p>':"");
   const projectRows=newest(d.projects).map(x=>dated(esc(english(x.title)),x.period,subline(esc(english(x.organization))))).join("");
-  const patentRows=d.patents.map(x=>dated(plainLink(x.recordUrl,english(x.title)),x.date,subline('Patent No. '+esc(x.number)+' · '+esc(english(x.country))+' · '+esc(english(x.status)))+(x.inventors?subline(esc(x.inventors)):""))).join("");
+  const patentRows=d.patents.map(x=>dated(esc(english(x.title)),x.date,subline('Patent No. '+esc(x.number)+' · '+esc(english(x.country))+' · '+esc(english(x.status)))+(x.inventors?subline(esc(x.inventors)):""))).join("");
   const awardRows=d.awards.slice().sort((a,b)=>b.year-a.year).map(x=>dated(esc(english(x.title)),x.year,subline(esc(english(x.event))))).join("");
-  const activityRows=professional.map(x=>dated(plainLink(x.sources?.[0]?.url,english(x.title)),x.period,subline(esc(english(x.organization))))).join("");
   const updated=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d.updated+"-01T00:00:00Z"));
   const references=(d.references||[]).map(x=>'<p class="cv-reference"><strong>'+esc(english(x.name))+'</strong>'+ (x.affiliation?' · '+esc(english(x.affiliation)):"")+(x.email?'<br>'+plainLink("mailto:"+x.email,x.email):"")+'</p>').join("");
-  $("main").innerHTML=pageIntro("C.V.","",'<div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=43" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div>')+
+  $("main").innerHTML='<section class="page-intro cv-toolbar"><div class="wrap"><div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=45" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div></div></section>'+
     '<article class="academic-cv" aria-label="Curriculum vitae"><header class="cv-document-header"><div class="cv-name">'+esc(p.name.replace(/,\s*Ph\.D\.$/,""))+'</div></header>'+
     cvSection("Contact Information",contact)+
     cvSection("Research Interests",'<p>'+d.topics.map(x=>esc(x.subtitle||english(x.title))).join(", ")+'.</p>')+
     cvSection("Education",educationRows)+
-    cvSection("Employment",empRows)+
-    cvSection("Research Experience",researchRows)+
-    cvSection("Teaching Experience",teachingRows||'<p>—</p>')+
+    cvSection("Research & Teaching Experience",experienceRows)+
     cvSection("Selected Publications",pubs)+
     cvSection("Funded Projects",projectRows)+
     cvSection("Patents",patentRows)+
-    cvSection("Honors and Awards",awardRows)+
-    cvSection("Professional Activities",activityRows)+
+    cvSection("Honors & Awards",awardRows)+
     cvSection("References",references||'<p>Available upon request.</p>')+
     '<p class="cv-last-updated">Last updated: '+esc(updated)+'</p></article>';
   $("print-cv").addEventListener("click",()=>window.print());

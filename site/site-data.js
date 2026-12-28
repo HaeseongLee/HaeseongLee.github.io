@@ -174,7 +174,15 @@ window.SITE_DATA = {
       "summary": {
         "ko": "힘 정보를 활용한 잔차 강화학습 정책으로 VLA 모델의 접촉 작업 제어를 보완하고 실제 로봇 조립에 적용.",
         "en": "Force-aware residual reinforcement learning complements a VLA policy for contact-rich assembly on real robots."
-      }
+      },
+      "cvCoFirstAuthors": [
+        "Bohyeong Pak",
+        "Hyunho Cho"
+      ],
+      "cvCorrespondingAuthors": [
+        "Haeseong Lee",
+        "Sanghyun Kim"
+      ]
     },
     {
       "id": "shared",
@@ -210,7 +218,11 @@ window.SITE_DATA = {
       "summary": {
         "ko": "위치 변화에 대한 시각-운동 정책의 일반화를 위한 능동 시각 연구. ICCAS 2026–IJCAS 최우수 논문상 수상.",
         "en": "Active vision for improving visuomotor policy generalization under positional changes; recipient of the ICCAS 2026–IJCAS Best Paper Award."
-      }
+      },
+      "cvCorrespondingAuthors": [
+        "Haeseong Lee",
+        "Jaeheung Park"
+      ]
     },
     {
       "id": "cavf",
@@ -566,7 +578,7 @@ window.SITE_DATA = {
         "ko": "학술대회 프로그램"
       },
       "cvTitle": "Automotive Chassis Spring Hook Removal Using Reinforcement Learning with F/T Sensor-Based Contact Force Recognition",
-      "cvAuthors": "J. W. Yoon et al.",
+      "cvAuthors": "J. W. Yoon, S. W. Jang, H. Lee, J. Park",
       "cvVenue": "ICROS Annual Conference",
       "cvTranslation": true
     },
@@ -596,8 +608,11 @@ window.SITE_DATA = {
         "checked": "2026-12-28"
       },
       "cvTitle": "Development of Collaborative Dual Manipulator System for Packaging Industrial Coils",
-      "cvAuthors": "H. Lee et al.",
-      "cvVenue": "Journal of Korea Robotics Society (JKROS)"
+      "cvAuthors": "Haeseong Lee, Yonghee Lee, Jaeheung Park",
+      "cvVenue": "Journal of Korea Robotics Society (JKROS)",
+      "cvCorrespondingAuthors": [
+        "Jaeheung Park"
+      ]
     },
     {
       "id": "dom-bolt",
