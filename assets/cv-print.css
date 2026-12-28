@@ -85,3 +85,10 @@ body[data-page="cv"],body[data-page="about"]{background:#f5f7f9}
  .academic-cv .cv-citation-number,.academic-cv .cv-citation-note,.academic-cv .cv-dated-head time{font-size:9.3pt}
  .academic-cv .cv-last-updated{margin-top:2mm}
 }
+
+/* A compact download toolbar replaces the redundant page title. */
+.cv-toolbar.page-intro{padding:15px 0;background:transparent;border-bottom:0}
+.cv-toolbar+.academic-cv{margin-top:0}
+.academic-cv .cv-author-key{font-size:9.4pt;color:#34465b;margin:0 0 2mm;break-after:avoid;page-break-after:avoid}
+.academic-cv .cv-author-marker{font-size:.82em;line-height:0;vertical-align:super;font-weight:600}
+@media print{.academic-cv .cv-author-key{margin-bottom:1.5mm}.cv-toolbar+.academic-cv{margin:0}}
