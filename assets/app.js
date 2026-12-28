@@ -41,7 +41,7 @@ function profileButtons(){
 }
 function careerDetail(e){
  const detail=String(t(e.detail)||"");
- if(e.labName&&e.labUrl&&detail.includes(e.labName)){const [before,after]=detail.split(e.labName);return esc(before)+ex(e.labUrl,e.labName,"lab-link")+esc(after||"");}
+ if(e.labName&&e.labUrl&&detail.includes(e.labName)){const [before,after]=detail.split(e.labName);return esc(before)+ex(e.labUrl,e.homeLabName||e.labName,"lab-link")+esc(after||"");}
  return esc(detail);
 }
 function thesisMarkup(e){
