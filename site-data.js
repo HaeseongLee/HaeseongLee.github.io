@@ -10,7 +10,7 @@ window.SITE_DATA = {
     },
     "affiliation": {
       "ko": "서울대학교 인공지능연구원 (AIIS)",
-      "en": "Artificial Intelligence Institute (AIIS), Seoul National University"
+      "en": "Seoul National University · Artificial Intelligence Institute (AIIS)"
     },
     "email": "lhs4138@snu.ac.kr",
     "scopus": "https://www.scopus.com/authid/detail.uri?authorId=57219626092",
@@ -999,30 +999,27 @@ window.SITE_DATA = {
       ],
       "sources": [
         {
+          "title": "Official Boot Camp page",
+          "url": "https://dyros.snu.ac.kr/boot-camp/"
+        },
+        {
           "title": "SNU · Summer 2025 official program",
           "url": "https://convergence.snu.ac.kr/wp-content/uploads/sites/214/2025/06/DYROS-%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84_%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A02025%EB%85%84%EB%8F%84-%ED%95%98%EA%B3%84_PDF.pdf"
         },
         {
           "title": "Korea Robotics Society · 2024 announcement",
           "url": "https://kros.org/board/board.asp?Action=content&B_CATE=BBS2&GotoPage=3&b_code=2395"
-        },
-        {
-          "title": "DYROS Lab",
-          "url": "https://dyros.snu.ac.kr/"
-        },
-        {
-          "title": "SNU Engineering · Boot Camp activities",
-          "url": "https://webzine-eng.snu.ac.kr/web/vol123/sub0204.html"
         }
       ],
       "media": {
         "type": "image",
-        "image": "https://webzine-eng.snu.ac.kr/web/vol123/img/sub0204_04.jpg",
-        "title": "DYROS Robotics Boot Camp · Simulation exercises",
-        "source": "SNU College of Engineering Webzine · source: DYROS Lab",
-        "url": "https://webzine-eng.snu.ac.kr/web/vol123/sub0204.html",
-        "sourceUrl": "https://webzine-eng.snu.ac.kr/web/vol123/sub0204.html",
-        "note": "Actual program exercise screenshots"
+        "image": "https://dyros.snu.ac.kr/wp-content/uploads/2018/06/moveit_vrep-940x1024.png",
+        "title": "DYROS Robotics Boot Camp I · Simulation exercises",
+        "source": "Official Boot Camp page",
+        "url": "https://dyros.snu.ac.kr/boot-camp/",
+        "sourceUrl": "https://dyros.snu.ac.kr/boot-camp/",
+        "visualUrl": "https://dyros.snu.ac.kr/boot-camp/",
+        "note": "MoveIt and robot simulation exercises"
       }
     },
     {
