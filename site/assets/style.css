@@ -497,3 +497,10 @@ body[data-page="publications"] .publication .pub-venue{grid-column:1;grid-row:1}
  .media-resource{align-items:flex-start;flex-direction:column;gap:12px;padding:14px}
  .media-resource-links{justify-content:flex-start;max-width:none}
 }
+
+/* Precise appointment periods: keep each month together, wrap only between dates. */
+body[data-page="index"] .career-list .career-entry{grid-template-columns:141px minmax(0,1fr)}
+body[data-page="index"] .career-entry time{font-size:.8rem;font-variant-numeric:tabular-nums;line-height:1.55}
+body[data-page="index"] .career-entry time span{display:inline-block;white-space:nowrap}
+@media (min-width:891px) and (max-width:1100px){body[data-page="index"] .career-list .career-entry{grid-template-columns:100px minmax(0,1fr)}}
+@media (max-width:580px){body[data-page="index"] .career-list .career-entry{grid-template-columns:85px minmax(0,1fr)}body[data-page="index"] .career-entry time{font-size:.77rem}}
