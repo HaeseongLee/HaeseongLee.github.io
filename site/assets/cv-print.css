@@ -66,3 +66,22 @@ body[data-page="cv"],body[data-page="about"]{background:#f5f7f9}
  .academic-cv .cv-pub-group h3{break-after:avoid;page-break-after:avoid}
  .academic-cv .cv-last-updated{margin-top:3mm}
 }
+
+/* Compact A4 spacing, without changing screen readability. */
+@media print{
+ .academic-cv{font-size:10pt;line-height:1.2}
+ .academic-cv .cv-document-header{margin-bottom:5.5mm;padding-bottom:3mm}
+ .academic-cv .cv-section-row{margin-bottom:3.1mm}
+ .academic-cv .cv-section-label{font-size:10.3pt;line-height:1.2}
+ .academic-cv .cv-contact-grid{line-height:1.24}
+ .academic-cv .cv-dated{margin-bottom:1.75mm}
+ .academic-cv .cv-dated:last-child{margin-bottom:0}
+ .academic-cv .cv-dated-head,.academic-cv .cv-subline{line-height:1.18}
+ .academic-cv .cv-detail-list{margin-top:.7mm}
+ .academic-cv .cv-detail-list li{margin:.2mm 0;line-height:1.19}
+ .academic-cv .cv-pub-group{margin-bottom:2mm}
+ .academic-cv .cv-pub-group h3{margin-bottom:1mm}
+ .academic-cv .cv-citation{margin-bottom:1.1mm;line-height:1.18}
+ .academic-cv .cv-citation-number,.academic-cv .cv-citation-note,.academic-cv .cv-dated-head time{font-size:9.3pt}
+ .academic-cv .cv-last-updated{margin-top:2mm}
+}
