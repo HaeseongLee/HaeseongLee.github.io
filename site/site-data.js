@@ -1251,15 +1251,6 @@ window.SITE_DATA = {
       "title": "FIRe · real-robot experiments",
       "caption": "Peg Insert, Gear Mesh, and Nut Thread contact-rich tasks. Experimental snapshots from the authors’ project page.",
       "sourceUrl": "https://rcilab.khu.ac.kr/FIRe/"
-    },
-    {
-      "id": "fire-overview",
-      "topicId": "learning",
-      "paperId": "fire",
-      "image": "assets/fire-overview.png",
-      "title": "FIRe · method overview",
-      "caption": "A frozen vision-language-action policy produces long-horizon action chunks; a force-aware residual policy corrects actions at control rate.",
-      "sourceUrl": "https://rcilab.khu.ac.kr/FIRe/"
     }
   ]
 };
