@@ -982,7 +982,19 @@ window.SITE_DATA = {
       "status": {
         "ko": "등록",
         "en": "Registered"
-      }
+      },
+      "publicationNumber": "KR102833136B1",
+      "filingDate": "2023.03.30",
+      "publicationDate": "2025.07.11",
+      "inventors": "Jaeheung Park, Suhan Park, Haeseong Lee",
+      "originalAssignee": "Seoul National University R&DB Foundation",
+      "summary": "A multi-arm robotic system that uses assembly instructions to determine connections and assembly order for furniture components. Task templates coordinate arm and gripper movements to automate assembly.",
+      "recordUrl": "https://patents.google.com/patent/KR102833136B1/en",
+      "recordKoUrl": "https://patents.google.com/patent/KR102833136B1/ko",
+      "relatedPaperId": "furniture",
+      "videoUrl": "https://youtu.be/iy6f0gsi3Uc",
+      "videoSource": "Suhan Park · YouTube · 2022",
+      "researchRecordUrl": "https://snu.elsevierpure.com/en/publications/robotic-furniture-assembly-task-abstraction-motion-planning-and-c/"
     }
   ],
   "activities": [

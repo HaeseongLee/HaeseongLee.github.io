@@ -69,7 +69,7 @@ function metrics(){
  {num:counts.corresponding,label:"Corresponding",detail:tr("국제 논문 기준","International papers"),href:"publications.html?scope=international&role=corresponding"},
  {num:d.projects.length,label:"R&D Projects",detail:tr("정부·산학 연구","Government & industry"),href:"projects.html"},
  {num:d.awards.length,label:"Academic Awards",detail:tr("최우수 논문상 등","Best paper recognition"),href:"publications.html#awards"},
- {num:d.patents.length,label:"Registered Patent",detail:tr("대한민국","Republic of Korea"),href:"publications.html#patents"}
+ {num:d.patents.length,label:"Registered Patent",detail:tr("대한민국","Republic of Korea"),href:"publications.html?category=patent"}
  ];
  return '<div class="metrics-grid">'+data.map(m=>'<a class="metric" href="'+esc(m.href)+'"><strong>'+esc(m.num)+'</strong><span>'+esc(m.label)+'</span><small>'+esc(m.detail)+'</small></a>').join("")+'</div>';
 }
@@ -92,24 +92,38 @@ function pubCard(x){
   return '<article class="publication" id="'+esc(x.id)+'"><div class="pub-venue"><strong>'+esc(x.abbr)+'</strong><span>'+esc(label(kinds,x.kind))+'</span></div><div class="pub-content"><div class="pub-main"><div class="pub-tags">'+roleBadge(x)+statBadge(x)+awardBadge(x)+(x.yearNote?'<span class="year-note">'+esc(t(x.yearNote))+'</span>':"")+'</div><h3>'+esc(x.title)+'</h3><p class="pub-authors">'+boldAuthors(x)+'</p><p class="pub-citation">'+esc(x.venue)+' · '+x.year+'</p>'+(x.summary?'<details><summary>'+esc("Research Summary")+'</summary><p>'+esc(t(x.summary))+'</p></details>':"")+(x.award?'<p class="pub-award">'+esc(x.award)+'</p>':"")+'</div><div class="pub-actions">'+links(x,false)+'<button class="mini-link copy-btn" data-cite="'+esc(x.id)+'" type="button">'+esc(tr("인용정보 복사","Copy citation"))+'</button></div></div></article>';
 }
 const publicationGroups=[["ij","International Journals","international","journal"],["dj","Domestic Journals (in Korean)","domestic","journal"],["ic","International Conferences","international","conference"],["dc","Domestic Conferences (in Korean)","domestic","conference"]];
+function publicationTabs(isPatent){
+  return '<div class="publication-bookmarks" role="group" aria-label="Publication sections"><a href="publications.html"'+(!isPatent?' class="active" aria-current="page"':'')+'>Paper</a><a href="publications.html?category=patent"'+(isPatent?' class="active" aria-current="page"':'')+'>Patent</a></div>';
+}
+function patentDetailCard(x){
+  const yt=youtubeId(x.videoUrl||""),linked=paper(x.relatedPaperId);
+  const fields=[["Patent No.",x.number],["Publication No.",x.publicationNumber],["Filing date",x.filingDate],["Registration date",x.date],["Publication date",x.publicationDate],["Jurisdiction",t(x.country)],["Original assignee",x.originalAssignee]].filter(([,v])=>v);
+  const recordLink=x.recordUrl?ex(x.recordUrl,"Patent record & drawings","button outline small"):"";
+  const recordKo=x.recordKoUrl?ex(x.recordKoUrl,"Korean patent record","button outline small"):"";
+  const video=yt?'<div class="patent-demo"><div class="patent-player"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(yt)+'" title="Related robotic furniture assembly research demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="patent-demo-caption"><h3>Related research demonstration</h3><p>'+esc(x.videoSource||"YouTube")+'</p><p>Chair assembly experiment accompanying the 2022 research paper.</p><div class="patent-links">'+ex(x.videoUrl,"Watch on YouTube","text-link")+(x.researchRecordUrl?ex(x.researchRecordUrl,"SNU research record","text-link"):"")+'</div></div></div>':"";
+  return '<article class="patent-detail-card"><div class="patent-detail-copy"><div class="patent-topline"><span class="patent-badge">'+esc(t(x.status))+'</span><span>'+esc(x.publicationNumber||x.number)+'</span></div><h2>'+esc(t(x.title))+'</h2>'+(x.inventors?'<p class="patent-inventors">'+boldAuthors({authors:x.inventors})+'</p>':"")+(x.summary?'<p class="patent-description">'+esc(x.summary)+'</p>':"")+'<dl class="patent-metadata">'+fields.map(([label,value])=>'<dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd>').join("")+'</dl><div class="patent-links">'+recordLink+recordKo+'</div>'+(linked?'<div class="patent-related-paper"><h3>Related paper</h3>'+il("publications.html#"+linked.id,linked.title)+'<p>'+esc(linked.venue)+' · '+esc(linked.year)+'</p></div>':"")+'</div>'+video+'</article>';
+}
+function patentPublications(){
+  $("main").innerHTML=pageIntro("Publications","Registered patents and related research")+'<div class="wrap page-content">'+publicationTabs(true)+'<section id="patents" class="patent-section" aria-label="Registered patents">'+d.patents.map(patentDetailCard).join("")+'</section></div>';
+}
 function publications(){
   const params=new URLSearchParams(location.search);
+  if(location.hash==="#patents"||params.get("category")==="patent"||params.get("tab")==="patent"){patentPublications();return;}
   const groups=["ij","ic","dj","dc"].map(id=>publicationGroups.find(g=>g[0]===id));
   const years=[...new Set(sorted.map(x=>x.year))].sort((a,b)=>b-a);
-  const categoryIds=["all","international","domestic","patent",...groups.map(g=>g[0])];
+  const categoryIds=["all","international","domestic",...groups.map(g=>g[0])];
   const groupCount=id=>{const g=groups.find(x=>x[0]===id);return sorted.filter(x=>x.scope===g[2]&&x.kind===g[3]).length;};
   const categoryCards=[
     {id:"all",title:"All Publications",num:sorted.length,summary:[["International",counts.intl],["Domestic",counts.domestic]]},
     {id:"international",title:"International",num:counts.intl,children:[["ij","Journals",groupCount("ij")],["ic","Conferences",groupCount("ic")]]},
-    {id:"domestic",title:"Domestic",num:counts.domestic,children:[["dj","Journals",groupCount("dj")],["dc","Conferences",groupCount("dc")]]},
-    {id:"patent",title:"Patent",num:d.patents.length}
+    {id:"domestic",title:"Domestic",num:counts.domestic,children:[["dj","Journals",groupCount("dj")],["dc","Conferences",groupCount("dc")]]}
   ];
   const categoryCard=m=>'<div class="pub-category-item" data-category-card="'+m.id+'"><button class="pub-category-primary" type="button" data-pub-category="'+m.id+'" aria-pressed="false" aria-label="'+esc(m.title+" ("+m.num+")")+'"><strong>'+m.num+'</strong><span>'+esc(m.title)+'</span></button>'+(m.children?'<div class="pub-category-breakdown">'+m.children.map(([id,label,num])=>'<button type="button" data-pub-category="'+id+'" aria-pressed="false" aria-label="'+esc(m.title+" "+label+" ("+num+")")+'">'+esc(label)+' <b>'+num+'</b></button>').join('<span class="pub-category-dot" aria-hidden="true">·</span>')+'</div>':m.summary?'<div class="pub-category-breakdown">'+m.summary.map(([label,num])=>'<span class="pub-category-summary">'+esc(label)+' <b>'+num+'</b></span>').join('<span class="pub-category-dot" aria-hidden="true">·</span>')+'</div>':"")+'</div>';
-  $("main").innerHTML=pageIntro("Publications",tr("국제 학술지·학술대회 및 국내 학술 실적","International journals, conferences, and domestic academic publications"))+'<div class="wrap page-content"><section class="research-awards" id="awards">'+section("Awards","Recognition for research contributions")+'<div class="research-award-grid">'+d.awards.map(x=>'<article class="research-award'+(x.title.startsWith("Best Paper Award")?" award-featured":" award-runner-up")+'"><span class="award-year">'+x.year+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.event)+'</p>'+(x.paperId?il("#"+x.paperId,"Award-winning paper","button outline small"):"")+'</article>').join("")+'</div></section><div class="pub-category-overview" role="group" aria-label="Publication categories">'+categoryCards.map(categoryCard).join("")+'</div><p id="pub-context" class="pub-context" aria-live="polite" hidden></p><div id="pub-list"></div></div>';
+  $("main").innerHTML=pageIntro("Publications",tr("국제 학술지·학술대회 및 국내 학술 실적","International journals, conferences, and domestic academic publications"))+ '<div class="wrap page-content">'+publicationTabs(false)+'<section class="research-awards" id="awards">'+section("Awards","Recognition for research contributions")+'<div class="research-award-grid">'+d.awards.map(x=>'<article class="research-award'+(x.title.startsWith("Best Paper Award")?" award-featured":" award-runner-up")+'"><span class="award-year">'+x.year+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.event)+'</p>'+(x.paperId?il("#"+x.paperId,"Award-winning paper","button outline small"):"")+'</article>').join("")+'</div></section><div class="pub-category-overview" role="group" aria-label="Publication categories">'+categoryCards.map(categoryCard).join("")+'</div><p id="pub-context" class="pub-context" aria-live="polite" hidden></p><div id="pub-list"></div></div>';
   const initialScope=["international","domestic"].includes(params.get("scope"))?params.get("scope"):"all";
   const initialKind=Object.keys(kinds).includes(params.get("kind"))?params.get("kind"):"";
   const initialGroup=groups.find(g=>g[2]===initialScope&&g[3]===initialKind)?.[0];
-  let selectedCategory=pubFilterState?.category||(location.hash==="#patents"?"patent":categoryIds.includes(params.get("category"))?params.get("category"):initialGroup||initialScope);
+  let selectedCategory=pubFilterState?.category||(categoryIds.includes(params.get("category"))?params.get("category"):initialGroup||initialScope);
   let role=pubFilterState?.role||(Object.keys(roles).includes(params.get("role"))?params.get("role"):"");
   let year=pubFilterState?.year||(years.includes(Number(params.get("year")))?params.get("year"):"");
   let kind=pubFilterState?.kind||(initialGroup?"":initialKind);
@@ -117,14 +131,13 @@ function publications(){
     pubFilterState={category:selectedCategory,role,year,kind};
     const group=groups.find(g=>g[0]===selectedCategory);
     const visible=sorted.filter(x=>(selectedCategory==="all"||selectedCategory===x.scope||(group&&x.scope===group[2]&&x.kind===group[3]))&&(!year||String(x.year)===year)&&(!role||x.role===role)&&(!kind||x.kind===kind));
-    const showPatent=selectedCategory==="patent"&&!year&&!role&&!kind;
     document.querySelectorAll("[data-pub-category]").forEach(b=>{const active=b.dataset.pubCategory===selectedCategory&&!role&&!year&&!kind;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
     document.querySelectorAll("[data-category-card]").forEach(card=>{const m=categoryCards.find(x=>x.id===card.dataset.categoryCard),selected=m.id===selectedCategory||m.children?.some(x=>x[0]===selectedCategory);card.classList.toggle("active",!!selected);});
     const context=[role?label(roles,role):"",year,kind?label(kinds,kind):""].filter(Boolean);
     $("pub-context").hidden=!context.length;
     $("pub-context").textContent=context.length?context.join(" · ")+" · "+visible.length+" "+(visible.length===1?"paper":"papers"):"";
     const sections=groups.map(g=>{const list=visible.filter(x=>x.scope===g[2]&&x.kind===g[3]);return list.length?'<section class="pub-group" id="'+g[0]+'"><div class="pub-group-title"><h2>'+esc(g[1])+'</h2><span>'+list.length+'</span></div>'+years.filter(y=>list.some(x=>x.year===y)).map(y=>'<div class="pub-year"><h3>'+y+'</h3><div>'+list.filter(x=>x.year===y).map(pubCard).join("")+'</div></div>').join("")+'</section>':""}).join("");
-    $("pub-list").innerHTML=sections+(showPatent&&d.patents.length?'<section class="pub-group patent-group" id="patents"><div class="pub-group-title"><h2>Patent</h2><span>'+d.patents.length+'</span></div><div class="detail-card">'+d.patents.map(patentRow).join("")+'</div></section>':"")||'<div class="empty"><h2>No Matching Records</h2><p>Select another category.</p></div>';
+    $("pub-list").innerHTML=sections||'<div class="empty"><h2>No Matching Records</h2><p>Select another category.</p></div>';
   }
   function selectCategory(id){
     selectedCategory=id;role="";year="";kind="";
