@@ -262,7 +262,7 @@ function about(){
   const activityRows=professional.map(x=>dated(plainLink(x.sources?.[0]?.url,english(x.title)),x.period,subline(esc(english(x.organization))))).join("");
   const updated=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d.updated+"-01T00:00:00Z"));
   const references=(d.references||[]).map(x=>'<p class="cv-reference"><strong>'+esc(english(x.name))+'</strong>'+ (x.affiliation?' · '+esc(english(x.affiliation)):"")+(x.email?'<br>'+plainLink("mailto:"+x.email,x.email):"")+'</p>').join("");
-  $("main").innerHTML=pageIntro("C.V.","",'<div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=42" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div>')+
+  $("main").innerHTML=pageIntro("C.V.","",'<div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=43" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div>')+
     '<article class="academic-cv" aria-label="Curriculum vitae"><header class="cv-document-header"><div class="cv-name">'+esc(p.name.replace(/,\s*Ph\.D\.$/,""))+'</div></header>'+
     cvSection("Contact Information",contact)+
     cvSection("Research Interests",'<p>'+d.topics.map(x=>esc(x.subtitle||english(x.title))).join(", ")+'.</p>')+
