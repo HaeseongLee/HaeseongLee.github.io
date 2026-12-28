@@ -58,7 +58,7 @@ window.SITE_DATA = {
           "en": "Advisor: Prof. Jaeheung Park · Dynamic Robotics Systems (DYROS) Lab"
         },
         "thesis": "Search Trajectory Design and Contact State Estimation for Assembly Tasks using Dual-manipulator System",
-        "url": "https://www.nanet.go.kr/detail/KDMT12026000014088",
+        "url": "https://dl.nanet.go.kr/detail/KDMT12026000014088",
         "labName": "Dynamic Robotics Systems (DYROS) Lab",
         "labUrl": "https://dyros.snu.ac.kr/",
         "thesisPdf": "https://dcollection.snu.ac.kr/public_resource/pdf/000000191028_20261228150815.pdf",
