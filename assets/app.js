@@ -45,8 +45,7 @@ function careerDetail(e){
  return esc(detail);
 }
 function thesisMarkup(e){
- const pdf=e.thesisPdf||e.url;
- if(page==="index")return '<div class="thesis thesis-compact"><span>Dissertation</span><a class="text-link" href="'+safe(pdf)+'" target="_blank" rel="noopener noreferrer">'+esc(e.thesis)+'</a></div>';
+ if(page==="index")return '<div class="thesis thesis-compact"><span>Dissertation</span><a class="text-link" href="'+safe(e.url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.thesis)+'</a></div>';
  return '<div class="thesis"><span>Doctoral Dissertation</span><p>'+esc(e.thesis)+'</p><div class="thesis-links">'+(e.thesisPdf?ex(e.thesisPdf,"Full text (SNU S-Space)")+" · ":"")+ex(e.url,"Dissertation record")+'</div></div>';
 }
 function career(compact=false){
@@ -211,7 +210,7 @@ function initVideos(root){
  root.querySelectorAll("[data-video]").forEach(b=>b.addEventListener("click",()=>{const iframe=document.createElement("iframe");iframe.className="media-visual media-embed";iframe.src="https://www.youtube-nocookie.com/embed/"+b.dataset.video+"?autoplay=1";iframe.title=b.getAttribute("aria-label");iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.allowFullscreen=true;b.replaceWith(iframe);iframe.focus()}));
 }
 function media(){
- const items=mediaItems();$("main").innerHTML=pageIntro("Media",tr("연구 영상, 언론 보도 및 연구 활동 사진","Research videos, press coverage, and photographs"))+'<div class="wrap page-content media-page"><div class="media-tabs" role="group" aria-label="Media categories"><button type="button" data-media="all">All <span>'+items.length+'</span></button>'+Object.entries(mediaCategories).map(([k,v])=>'<button type="button" data-media="'+k+'">'+v+' <span>'+items.filter(x=>x.category===k).length+'</span></button>').join("")+'</div><div id="media-list" aria-live="polite"></div>'+((d.mediaResources||[]).length?'<section class="media-resources"><h2>Research Resources</h2>'+d.mediaResources.map(x=>'<article class="media-resource"><div><h3>'+esc(x.title)+'</h3><p>'+esc(x.subtitle)+'</p></div><div class="media-resource-links">'+x.links.map(l=>ex(l.url,l.title,"source-chip")).join("")+'</div></article>').join("")+'</section>':"")+'</div>';
+ const items=mediaItems();$("main").innerHTML=pageIntro("Media",tr("연구 영상, 언론 보도 및 연구 활동 사진","Research videos, press coverage, and photographs"))+'<div class="wrap page-content media-page"><div class="media-tabs" role="group" aria-label="Media categories"><button type="button" data-media="all">All <span>'+items.length+'</span></button>'+Object.entries(mediaCategories).map(([k,v])=>'<button type="button" data-media="'+k+'">'+v+' <span>'+items.filter(x=>x.category===k).length+'</span></button>').join("")+'</div><div id="media-list" aria-live="polite"></div>'+'</div>';
  function draw(){
   document.querySelectorAll("[data-media]").forEach(b=>{const active=b.dataset.media===mediaFilter;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
   const visible=items.filter(x=>mediaFilter==="all"||x.category===mediaFilter).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));

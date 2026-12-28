@@ -58,7 +58,7 @@ window.SITE_DATA = {
           "en": "Advisor: Prof. Jaeheung Park · Dynamic Robotics Systems (DYROS) Lab"
         },
         "thesis": "Search Trajectory Design and Contact State Estimation for Assembly Tasks using Dual-manipulator System",
-        "url": "https://dl.nanet.go.kr/detail/KDMT12026000014088",
+        "url": "https://www.nanet.go.kr/detail/KDMT12026000014088",
         "labName": "Dynamic Robotics Systems (DYROS) Lab",
         "labUrl": "https://dyros.snu.ac.kr/",
         "thesisPdf": "https://dcollection.snu.ac.kr/public_resource/pdf/000000191028_20261228150815.pdf",
@@ -1239,22 +1239,6 @@ window.SITE_DATA = {
       "title": "FIRe · method overview",
       "caption": "A frozen vision-language-action policy produces long-horizon action chunks; a force-aware residual policy corrects actions at control rate.",
       "sourceUrl": "https://rcilab.khu.ac.kr/FIRe/"
-    }
-  ],
-  "mediaResources": [
-    {
-      "title": "Search Trajectory Design and Contact State Estimation for Assembly Tasks using Dual-manipulator System",
-      "subtitle": "Doctoral dissertation · Haeseong Lee · Seoul National University · 2025",
-      "links": [
-        {
-          "title": "Full text · SNU S-Space",
-          "url": "https://s-space.snu.ac.kr/bitstream/10371/229164/1/000000191028.pdf"
-        },
-        {
-          "title": "National Assembly Library record",
-          "url": "https://dl.nanet.go.kr/detail/KDMT12026000014088"
-        }
-      ]
     }
   ]
 };
