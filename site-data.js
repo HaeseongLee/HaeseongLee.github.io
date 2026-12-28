@@ -534,7 +534,11 @@ window.SITE_DATA = {
       "status": "listed",
       "topics": [
         "estimation"
-      ]
+      ],
+      "cvTitle": "Grasp State Estimation through Analysis of the Three-Dimensional Mean Resultant Vector Length",
+      "cvAuthors": "M. G. Seo et al.",
+      "cvVenue": "Korea Robotics Society Annual Conference (KRoC)",
+      "cvTranslation": true
     },
     {
       "id": "dom-ft",
@@ -554,7 +558,11 @@ window.SITE_DATA = {
       "linkLabel": {
         "en": "Conference program",
         "ko": "학술대회 프로그램"
-      }
+      },
+      "cvTitle": "Automotive Chassis Spring Hook Removal Using Reinforcement Learning with F/T Sensor-Based Contact Force Recognition",
+      "cvAuthors": "J. W. Yoon et al.",
+      "cvVenue": "ICROS Annual Conference",
+      "cvTranslation": true
     },
     {
       "id": "dom-coil",
@@ -580,7 +588,10 @@ window.SITE_DATA = {
         "source": "KCI",
         "url": "https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART003109888",
         "checked": "2026-12-28"
-      }
+      },
+      "cvTitle": "Development of Collaborative Dual Manipulator System for Packaging Industrial Coils",
+      "cvAuthors": "H. Lee et al.",
+      "cvVenue": "Journal of Korea Robotics Society (JKROS)"
     },
     {
       "id": "dom-bolt",
@@ -595,7 +606,11 @@ window.SITE_DATA = {
       "status": "listed",
       "topics": [
         "contact"
-      ]
+      ],
+      "cvTitle": "A Control Strategy for Overcoming Jamming between Bolts and Fastening Tools",
+      "cvAuthors": "H. Lee et al.",
+      "cvVenue": "Korea Robotics Society Annual Conference (KRoC)",
+      "cvTranslation": true
     },
     {
       "id": "dom-motion",
@@ -610,7 +625,11 @@ window.SITE_DATA = {
       "status": "listed",
       "topics": [
         "contact"
-      ]
+      ],
+      "cvTitle": "Design of Motion Modules for Assembling Various Components of Ready-to-Assemble Furniture",
+      "cvAuthors": "H. Lee et al.",
+      "cvVenue": "Korea Robotics Society Annual Conference (KRoC)",
+      "cvTranslation": true
     },
     {
       "id": "dom-triple",
@@ -625,7 +644,11 @@ window.SITE_DATA = {
       "status": "listed",
       "topics": [
         "contact"
-      ]
+      ],
+      "cvTitle": "Failure Recovery Strategy for Linear Triple Peg-in-Hole Assembly",
+      "cvAuthors": "S. Y. Lee et al.",
+      "cvVenue": "Korea Robotics Society Annual Conference (KRoC)",
+      "cvTranslation": true
     }
   ],
   "featured": [

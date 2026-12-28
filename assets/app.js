@@ -188,9 +188,48 @@ function achievements(){
  initProjectMedia($("main"));
 }
 function about(){
-  const cvPub=(x)=>'<li><strong>'+esc(x.title)+'</strong><span>'+boldAuthors(x)+' · '+esc(x.venue)+' · '+x.year+' · '+esc(label(roles,x.role))+(x.status==="accepted"?" · "+esc(label(statuses,x.status)):"")+'</span></li>';
-  $("main").innerHTML=pageIntro("Curriculum Vitae",tr("학력, 경력, 연구 실적 및 학술활동","Education, appointments, research record, and professional activities"),'<button class="button primary" id="print-cv" type="button">'+esc(tr("CV 인쇄 / PDF 저장","Print / Save PDF"))+'</button>')+'<div class="wrap page-content cv-layout"><div class="cv-identity"><div><h2>'+esc(p.name)+' <span>'+esc(p.nameKo)+'</span></h2><p>'+esc(t(p.role))+' · '+esc(t(p.affiliation))+'</p>'+profileButtons()+'</div><small>'+esc(tr(cvDate()+" CV 기준","CV snapshot · "+cvDate()))+'</small></div><section class="cv-section cv-bio"><h2>Biography</h2><p class="topic-intro">'+esc(t(p.bio))+'</p></section><section class="cv-section"><h2>'+esc("Appointments & Education")+'</h2>'+career()+'</section><section class="cv-section"><h2>'+esc("Research Interests")+'</h2><div class="research-inline">'+d.topics.map(x=>il("research.html#"+x.id,x.subtitle,"keyword")).join("")+'</div></section><section class="cv-section"><h2>'+esc("Awards")+'</h2>'+d.awards.map(awardRow).join("")+'</section><section class="cv-section"><h2>'+esc("Publications")+'</h2>'+publicationGroups.map(([,name,scope,kind])=>{const papers=sorted.filter(x=>x.scope===scope&&x.kind===kind);return '<h3>'+esc(name)+' ('+papers.length+')</h3><ol class="cv-papers">'+papers.map(cvPub).join("")+'</ol>'}).join("")+'</section><section class="cv-section"><h2>'+esc("R&D Projects")+'</h2>'+d.projects.map(projectRow).join("")+'</section><section class="cv-section"><h2>'+esc("Patent")+'</h2>'+d.patents.map(patentRow).join("")+'</section><section class="cv-section"><h2>'+esc("Additional Academic & Teaching Experience")+'</h2><div class="activity-list">'+d.activities.filter(x=>!x.showHome).map(x=>'<article><time>'+esc(x.period)+'</time><h3>'+esc(t(x.title))+'</h3></article>').join("")+'</div></section></div>';
+  // The CV is rendered from the same live data as the other pages.
+  const english=v=>typeof v==="object"&&v!==null?(v.en??v.ko??""):String(v??"");
+  const plainLink=(url,text)=>url?ex(url,text,"cv-paper-link"):esc(text);
+  const scopusId=p.scopus.match(/[?&]authorId=(\d+)/)?.[1]||"Scopus";
+  const orcidId=p.orcid.split("/").filter(Boolean).pop();
+  const teaching=d.activities.filter(x=>x.showHome).map(x=>({period:x.period,position:x.homeRole,institution:x.homeInstitution,homeAffiliation:x.homeCourse,type:"teaching"}));
+  const lastDate=e=>{const s=english(e.period);if(/present/i.test(s))return Infinity;const last=[...s.matchAll(/(\d{4})\.?\s*(\d{1,2})?\.?/g)].at(-1);return last?Number(last[1])*100+Number(last[2]||12):0};
+  const degree=v=>english(v).replace(/^(B\.S\.|Ph\.D\.) in .+$/,"$1");
+  const appointments=[...p.career,...teaching].sort((a,b)=>lastDate(b)-lastDate(a)).map(x=>'<div class="cv-appointment"><time>'+esc(english(x.period))+'</time><strong>'+esc(english(x.homeInstitution||x.institution))+'</strong><span class="cv-role">'+esc(degree(x.position))+'</span>'+(x.homeAffiliation?'<span class="cv-affiliation">'+esc(english(x.homeAffiliation))+'</span>':"")+(x.labName?'<span class="cv-advisor">Advisor: Prof. Jaeheung Park<br>'+plainLink(x.labUrl,x.labName)+'</span>':"")+(x.thesis?'<span class="cv-thesis">Dissertation: '+plainLink(x.url,x.thesis)+'</span>':"")+'</div>').join("");
+  const section=(heading,body,extra="")=>body?'<section class="cv-paper-section '+extra+'"><h2>'+esc(heading)+'</h2>'+body+'</section>':"";
+  const shortAuthor=x=>{
+    if(x.cvAuthors)return x.cvAuthors;
+    const author=english(x.authors),first=author.split(",")[0].trim();
+    if(/et al\.?/i.test(first))return first.replace(/et al\.?$/i,"et al.");
+    const words=first.split(/\s+/);if(words.length<2)return first;
+    const initials=words.slice(0,-1).map(w=>w.split("-").map(k=>k.charAt(0)+".").join("-")).join(" ");
+    return initials+" "+words.at(-1)+(author.includes(",")?" et al.":"");
+  };
+  const pub=x=>{
+    const author=shortAuthor(x),title=x.cvTitle||english(x.title),venue=x.cvVenue||english(x.venue);
+    const award=d.awards.find(a=>a.paperId===x.id),role={first:"First author",corresponding:"Co-corresponding author",coauthor:"Co-author"}[x.role]||"";
+    const details=[x.status==="accepted"?"Accepted":"",award?english(award.title):"",role].filter(Boolean).map(v=>v===english(award?.title)?'<strong>'+esc(v)+'</strong>':esc(v)).join("; ");
+    return '<li class="cv-publication"><span class="'+(x.role==="first"?"cv-first-author":"")+'">'+esc(author)+'</span> <strong>('+esc(x.year)+')</strong> '+plainLink(pURL(x),title)+', <em>'+esc(venue)+(x.abbr&&!venue.includes(x.abbr)?" ("+esc(x.abbr)+")":"")+'</em>.'+(details?' <span class="cv-paper-role">'+details+'.</span>':"")+'</li>';
+  };
+  const group=(title,scope,kind)=>section(title,'<ul class="cv-publication-list">'+sorted.filter(x=>x.scope===scope&&x.kind===kind).map(pub).join("")+'</ul>');
+  const projectRows=d.projects.slice().sort((a,b)=>parseInt(english(a.period))-parseInt(english(b.period))).map(x=>'<li class="cv-project"><time>'+esc(english(x.period))+'</time><span>'+esc(english(x.title))+' ('+esc(english(x.organization))+')</span></li>').join("");
+  const awardRows=d.awards.slice().sort((a,b)=>b.year-a.year).map(x=>'<li><strong>'+esc(english(x.title))+'</strong> '+esc(english(x.event))+', '+esc(x.year)+'.</li>').join("");
+  const patentRows=d.patents.map(x=>'<li><strong>'+esc(english(x.title))+'</strong>, Patent No. '+esc(x.number)+' ('+esc(english(x.status))+', '+esc(x.date)+', '+esc(english(x.country))+').</li>').join("");
+  const activityRows=d.activities.filter(x=>!x.showHome).map(x=>'<li><time>'+esc(english(x.period))+'</time> '+esc(english(x.title))+'</li>').join("");
+  const updated=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d.updated+"-01T00:00:00Z"));
+  $("main").innerHTML=pageIntro("Curriculum Vitae","",'<div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=26" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div>')+
+   '<div class="academic-cv" aria-label="Curriculum Vitae"><aside class="cv-paper-sidebar"><div class="cv-name">'+esc(p.name)+'</div><div class="cv-contact">'+plainLink("mailto:"+p.email,p.email)+'<br>Scopus ID: '+plainLink(p.scopus,scopusId)+'<br>ORCID: '+plainLink(p.orcid,orcidId)+'</div><section class="cv-sidebar-section"><h2>Research Interests</h2><ul class="cv-interest-list">'+d.topics.map(x=>'<li>'+esc(x.subtitle||english(x.title))+'</li>').join("")+'</ul></section><section class="cv-sidebar-section"><h2>Appointments & Education</h2>'+appointments+'</section></aside><div class="cv-paper-main">'+
+   section("R&D Projects",'<ul class="cv-project-list">'+projectRows+'</ul>')+
+   group("International Journals","international","journal")+group("International Conferences","international","conference")+
+   group("Domestic Journals (in Korean)","domestic","journal")+group("Domestic Conferences (in Korean)","domestic","conference")+
+   (d.publications.some(x=>x.cvTranslation)?'<p class="cv-translation-note">English translations and romanized author names are provided for Korean-language conference records where official English metadata is unavailable.</p>':"")+
+   section("Awards",'<ul class="cv-plain-list">'+awardRows+'</ul>')+section("Patent",'<ul class="cv-plain-list">'+patentRows+'</ul>')+section("Additional Activities",'<ul class="cv-plain-list">'+activityRows+'</ul>')+
+   '<p class="cv-last-updated">Last updated: '+esc(updated)+'.</p></div></div>';
   $("print-cv").addEventListener("click",()=>window.print());
+  // A generated PDF is published with each site deployment. If it is not available yet,
+  // use the identical print layout rather than offering a broken download.
+  $("download-cv").addEventListener("click",async e=>{e.preventDefault();const button=e.currentTarget;try{const r=await fetch(button.href,{cache:"no-cache"});if(!r.ok||!(r.headers.get("content-type")||"").includes("pdf"))throw Error("PDF unavailable");const url=URL.createObjectURL(await r.blob());const a=document.createElement("a");a.href=url;a.download="Haeseong_Lee_CV.pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}catch{window.print();}});
 }
 let mediaFilter="all";
 const mediaCategories={video:"Videos",press:"Press",photo:"Photos"};
