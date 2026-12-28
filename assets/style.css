@@ -677,3 +677,6 @@ body[data-page="index"] .career-panel .profile-links .button{flex:1 1 auto;min-h
 body[data-page="index"] .profile-identity .profile-affiliation{margin:9px 0 0;font-size:1.14rem;font-weight:750;letter-spacing:-.018em;line-height:1.38;color:var(--navy)}
 body[data-page="index"] .profile-identity .profile-position{margin:4px 0 0;font-size:.96rem;font-weight:550;line-height:1.45;color:#53677b}
 @media(max-width:580px){body[data-page="index"] .profile-identity .profile-affiliation{font-size:1.01rem;line-height:1.43}body[data-page="index"] .profile-identity .profile-position{font-size:.90rem}}
+
+/* Publication section heading shares the Awards typography. */
+body[data-page="publications"] .pub-paper-heading .section-heading{margin-bottom:12px}
