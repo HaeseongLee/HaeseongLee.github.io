@@ -93,40 +93,47 @@ function pubCard(x){
 const publicationGroups=[["ij","International Journals","international","journal"],["dj","Domestic Journals (in Korean)","domestic","journal"],["ic","International Conferences","international","conference"],["dc","Domestic Conferences (in Korean)","domestic","conference"]];
 function publications(){
   const params=new URLSearchParams(location.search);
-  const groups=publicationGroups;
+  const groups=["ij","ic","dj","dc"].map(id=>publicationGroups.find(g=>g[0]===id));
   const years=[...new Set(sorted.map(x=>x.year))].sort((a,b)=>b-a);
-  const statFilters=[
-    {id:"international",num:counts.intl,title:"International",scope:"international",role:"",detail:counts.journals+" journals · "+counts.conference+" conferences"},
-    {id:"first",num:counts.first,title:"International first author",scope:"international",role:"first"},
-    {id:"corresponding",num:counts.corresponding,title:"International co-corresponding",scope:"international",role:"corresponding"},
-    {id:"domestic",num:counts.domestic,title:"Domestic",scope:"domestic",role:""}
+  const categoryIds=["all","international","domestic","patent",...groups.map(g=>g[0])];
+  const groupCount=id=>{const g=groups.find(x=>x[0]===id);return sorted.filter(x=>x.scope===g[2]&&x.kind===g[3]).length;};
+  const categoryCards=[
+    {id:"all",title:"All categories",num:sorted.length+d.patents.length},
+    {id:"international",title:"International",num:counts.intl,children:[["ij","Journals",groupCount("ij")],["ic","Conferences",groupCount("ic")]]},
+    {id:"domestic",title:"Domestic",num:counts.domestic,children:[["dj","Journals",groupCount("dj")],["dc","Conferences",groupCount("dc")]]},
+    {id:"patent",title:"Patent",num:d.patents.length}
   ];
-  const statButton=m=>'<button type="button" data-stat="'+m.id+'" aria-label="'+esc(m.title+" ("+m.num+")")+'"><strong>'+m.num+'</strong><span class="pub-stat-label">'+esc(m.title)+(m.detail?'<small>'+esc(m.detail)+'</small>':"")+'</span></button>';
-  const categoryShort={ij:"International Journals",dj:"Domestic Journals",ic:"International Conferences",dc:"Domestic Conferences"};
-  const categoryButton=(id,title,count,full=title)=>'<button type="button" data-group="'+id+'" aria-label="'+esc(full+" ("+count+")")+'"><span>'+esc(title)+'</span><small>'+count+'</small></button>';
-  $("main").innerHTML=pageIntro("Publications",tr("국제 학술지·학술대회 및 국내 학술 실적","International journals, conferences, and domestic academic publications"))+'<div class="wrap page-content"><section class="research-awards" id="awards">'+section("Awards","Recognition for research contributions")+'<div class="research-award-grid">'+d.awards.map(x=>'<article class="research-award'+(x.title==="Best Paper Award"?" award-featured":" award-runner-up")+'"><span class="award-year">'+x.year+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.event)+'</p>'+(x.paperId?il("#"+x.paperId,"Award-winning paper","button outline small"):"")+'</article>').join("")+'</div></section><div class="pub-toolbar pub-console"><div class="pub-overview" role="group" aria-label="Publication highlights and filters">'+statFilters.map(statButton).join("")+'</div><div class="publication-categories" role="group" aria-label="Publication categories">'+categoryButton("all","All categories",sorted.length+d.patents.length)+groups.map(g=>categoryButton(g[0],categoryShort[g[0]],sorted.filter(x=>x.scope===g[2]&&x.kind===g[3]).length,g[1])).join("")+categoryButton("patent","Patent",d.patents.length)+'</div><div class="filter-row"><div class="search-wrap"><label class="sr-only" for="pub-search">'+esc(tr("논문 검색","Search papers"))+'</label><span class="search-icon" aria-hidden="true"></span><input type="search" id="pub-search" placeholder="'+esc(tr("논문 제목, 저자, 학술지 검색","Search title, author, venue"))+'"></div><label class="sr-only" for="yr">'+esc(tr("연도","Year"))+'</label><select id="yr"><option value="">'+esc(tr("전체 연도","All years"))+'</option>'+years.map(y=>'<option>'+y+'</option>').join("")+'</select><label class="sr-only" for="role">'+esc(tr("저자 역할","Author role"))+'</label><select id="role"><option value="">'+esc(tr("저자 역할 전체","All roles"))+'</option>'+Object.keys(roles).map(k=>'<option value="'+k+'">'+label(roles,k)+'</option>').join("")+'</select><label class="sr-only" for="kind">'+esc(tr("논문 유형","Publication type"))+'</label><select id="kind"><option value="">'+esc(tr("전체 유형","All types"))+'</option>'+Object.keys(kinds).map(k=>'<option value="'+k+'">'+label(kinds,k)+'</option>').join("")+'</select></div></div><div class="result-bar"><div id="result-count" aria-live="polite"></div><div><button id="clear" class="text-button" type="button">'+esc(tr("초기화","Clear filters"))+'</button><button id="export" class="button outline small" type="button">BibTeX</button></div></div><div id="pub-list"></div><p class="record-note">'+esc(tr("CV("+d.updated+")와 확인 가능한 출판 기록을 바탕으로 정리했습니다. CV에 게재 상태가 명시되지 않은 논문은 ‘CV 기재’로 표시하며, 일부 저자 정보는 원문 확인 전까지 약식으로 표기됩니다. 심사 중 논문은 제외했습니다.","Compiled from the "+cvDate()+" CV and available publication records. Papers without explicit status are marked ‘CV listed’; some author lists are abbreviated pending verification. Manuscripts under revision are excluded."))+'</p></div>';
-  let selectedGroup=pubFilterState?.selectedGroup||(location.hash==="#patents"?"patent":"all");let scope=pubFilterState?.scope||(['international','domestic'].includes(params.get('scope'))?params.get('scope'):'all'), visible=[];
-  if(Object.keys(roles).includes(params.get("role")))$("role").value=params.get("role");
-  if(years.includes(Number(params.get("year"))))$("yr").value=params.get("year");
-  if(pubFilterState){$("role").value=pubFilterState.role;$("yr").value=pubFilterState.year;$("kind").value=pubFilterState.kind;$("pub-search").value=pubFilterState.q;}
+  const categoryCard=m=>'<div class="pub-category-item" data-category-card="'+m.id+'"><button class="pub-category-primary" type="button" data-pub-category="'+m.id+'" aria-pressed="false" aria-label="'+esc(m.title+" ("+m.num+")")+'"><strong>'+m.num+'</strong><span>'+esc(m.title)+'</span></button>'+(m.children?'<div class="pub-category-breakdown">'+m.children.map(([id,label,num])=>'<button type="button" data-pub-category="'+id+'" aria-pressed="false" aria-label="'+esc(m.title+" "+label+" ("+num+")")+'">'+esc(label)+' <b>'+num+'</b></button>').join('<span class="pub-category-dot" aria-hidden="true">·</span>')+'</div>':"")+'</div>';
+  $("main").innerHTML=pageIntro("Publications",tr("국제 학술지·학술대회 및 국내 학술 실적","International journals, conferences, and domestic academic publications"))+'<div class="wrap page-content"><section class="research-awards" id="awards">'+section("Awards","Recognition for research contributions")+'<div class="research-award-grid">'+d.awards.map(x=>'<article class="research-award'+(x.title==="Best Paper Award"?" award-featured":" award-runner-up")+'"><span class="award-year">'+x.year+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.event)+'</p>'+(x.paperId?il("#"+x.paperId,"Award-winning paper","button outline small"):"")+'</article>').join("")+'</div></section><div class="pub-category-overview" role="group" aria-label="Publication categories">'+categoryCards.map(categoryCard).join("")+'</div><p id="pub-context" class="pub-context" aria-live="polite" hidden></p><div id="pub-list"></div><p class="record-note">'+esc(tr("CV("+d.updated+")와 확인 가능한 출판 기록을 바탕으로 정리했습니다. CV에 게재 상태가 명시되지 않은 논문은 ‘CV 기재’로 표시하며, 일부 저자 정보는 원문 확인 전까지 약식으로 표기됩니다. 심사 중 논문은 제외했습니다.","Compiled from the "+cvDate()+" CV and available publication records. Papers without explicit status are marked ‘CV listed’; some author lists are abbreviated pending verification. Manuscripts under revision are excluded."))+'</p></div>';
+  const initialScope=["international","domestic"].includes(params.get("scope"))?params.get("scope"):"all";
+  const initialKind=Object.keys(kinds).includes(params.get("kind"))?params.get("kind"):"";
+  const initialGroup=groups.find(g=>g[2]===initialScope&&g[3]===initialKind)?.[0];
+  let selectedCategory=pubFilterState?.category||(location.hash==="#patents"?"patent":categoryIds.includes(params.get("category"))?params.get("category"):initialGroup||initialScope);
+  let role=pubFilterState?.role||(Object.keys(roles).includes(params.get("role"))?params.get("role"):"");
+  let year=pubFilterState?.year||(years.includes(Number(params.get("year")))?params.get("year"):"");
+  let kind=pubFilterState?.kind||(initialGroup?"":initialKind);
   function draw(){
-    const q=$("pub-search").value.trim().toLowerCase(),year=$("yr").value,role=$("role").value,kind=$("kind").value;
-    pubFilterState={scope,selectedGroup,role,year,kind,q:$("pub-search").value};
-    visible=sorted.filter(x=>(selectedGroup==="all"||groups.some(g=>g[0]===selectedGroup&&g[2]===x.scope&&g[3]===x.kind))&&(scope==="all"||scope===x.scope)&&(!q||[x.title,x.authors,x.venue,x.abbr,...x.topics.map(k=>t(topic(k)?.title))].join(" ").toLowerCase().includes(q))&&(!year||String(x.year)===year)&&(!role||x.role===role)&&(!kind||x.kind===kind));
-    document.querySelectorAll("[data-stat]").forEach(b=>{const m=statFilters.find(f=>f.id===b.dataset.stat),active=selectedGroup==="all"&&scope===m.scope&&role===m.role;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
-    $("result-count").textContent=tr(visible.length+"편 표시",visible.length+" "+(visible.length===1?"paper":"papers")+" shown");
-    $("export").disabled=visible.length===0;
-    document.querySelectorAll("[data-group]").forEach(b=>{const active=b.dataset.group===selectedGroup&&(selectedGroup!=="all"||scope==="all");b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});
-    const showPatent=(selectedGroup==="all"||selectedGroup==="patent")&&scope==="all"&&!year&&!role&&!kind&&!q;
-    $("result-count").textContent=visible.length+" papers"+(showPatent?" · "+d.patents.length+" patent":"")+" shown";
+    pubFilterState={category:selectedCategory,role,year,kind};
+    const group=groups.find(g=>g[0]===selectedCategory);
+    const visible=sorted.filter(x=>(selectedCategory==="all"||selectedCategory===x.scope||(group&&x.scope===group[2]&&x.kind===group[3]))&&(!year||String(x.year)===year)&&(!role||x.role===role)&&(!kind||x.kind===kind));
+    const showPatent=(selectedCategory==="all"||selectedCategory==="patent")&&!year&&!role&&!kind;
+    document.querySelectorAll("[data-pub-category]").forEach(b=>{const active=b.dataset.pubCategory===selectedCategory&&!role&&!year&&!kind;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});
+    document.querySelectorAll("[data-category-card]").forEach(card=>{const m=categoryCards.find(x=>x.id===card.dataset.categoryCard),selected=m.id===selectedCategory||m.children?.some(x=>x[0]===selectedCategory);card.classList.toggle("active",!!selected);});
+    const context=[role?label(roles,role):"",year,kind?label(kinds,kind):""].filter(Boolean);
+    $("pub-context").hidden=!context.length;
+    $("pub-context").textContent=context.length?context.join(" · ")+" · "+visible.length+" "+(visible.length===1?"paper":"papers"):"";
     const sections=groups.map(g=>{const list=visible.filter(x=>x.scope===g[2]&&x.kind===g[3]);return list.length?'<section class="pub-group" id="'+g[0]+'"><div class="pub-group-title"><h2>'+esc(g[1])+'</h2><span>'+list.length+'</span></div>'+years.filter(y=>list.some(x=>x.year===y)).map(y=>'<div class="pub-year"><h3>'+y+'</h3><div>'+list.filter(x=>x.year===y).map(pubCard).join("")+'</div></div>').join("")+'</section>':""}).join("");
-    $("pub-list").innerHTML=sections+(showPatent?'<section class="pub-group patent-group" id="patents"><div class="pub-group-title"><h2>Patent</h2><span>'+d.patents.length+'</span></div><div class="detail-card">'+d.patents.map(patentRow).join("")+'</div></section>':"")||'<div class="empty"><h2>No Matching Records</h2><p>Adjust or clear the filters.</p></div>';
-
+    $("pub-list").innerHTML=sections+(showPatent&&d.patents.length?'<section class="pub-group patent-group" id="patents"><div class="pub-group-title"><h2>Patent</h2><span>'+d.patents.length+'</span></div><div class="detail-card">'+d.patents.map(patentRow).join("")+'</div></section>':"")||'<div class="empty"><h2>No Matching Records</h2><p>Select another category.</p></div>';
   }
-  document.querySelectorAll("[data-group]").forEach(b=>b.addEventListener("click",()=>{selectedGroup=b.dataset.group;scope="all";["yr","kind","role","pub-search"].forEach(id=>$(id).value="");draw()}));document.querySelectorAll("[data-stat]").forEach(b=>b.addEventListener("click",()=>{const m=statFilters.find(f=>f.id===b.dataset.stat),active=b.getAttribute("aria-pressed")==="true";selectedGroup="all";scope=active?"all":m.scope;["yr","kind","role","pub-search"].forEach(id=>$(id).value="");if(!active)$("role").value=m.role;draw()}));["yr","kind","role"].forEach(id=>$(id).addEventListener("change",draw));$("pub-search").addEventListener("input",draw);
-  $("clear").addEventListener("click",()=>{scope="all";selectedGroup="all";["yr","kind","role","pub-search"].forEach(id=>$(id).value="");draw()});
-  document.querySelectorAll('#awards a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{if(!$(a.hash.slice(1)))$("clear").click()}));
-  $("export").addEventListener("click",()=>{const txt=visible.map(x=>{const venue=x.kind==="conference"?"booktitle":"journal";let author=x.authors.replace(/ et al\.$/," and others").replace(/ 외$/," and others").split(", ").join(" and ");return "@"+(x.kind==="conference"?"inproceedings":x.kind==="journal"?"article":"misc")+"{lee"+x.year+x.id.replace(/-/g,"")+",\n  title = {"+x.title+"},\n  author = {"+author+"},\n  "+venue+" = {"+x.venue+"},\n  year = {"+(x.id==="walking"?2024:x.year)+"}"+(x.doi?",\n  doi = {"+x.doi+"}":"")+(pURL(x)?",\n  url = {"+pURL(x)+"}":"")+(x.status!=="published"?",\n  note = {"+(x.status==="accepted"?"Accepted; forthcoming":"CV-listed; publication status not specified")+"}":"")+"\n}"}).join("\n\n");const link=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"text/plain;charset=utf-8"}));link.href=u;link.download="haeseong-lee-publications.bib";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(u),700)});
+  function selectCategory(id){
+    selectedCategory=id;role="";year="";kind="";
+    const next=new URL(location.href);next.searchParams.delete("scope");next.searchParams.delete("role");next.searchParams.delete("year");next.searchParams.delete("kind");next.searchParams.delete("category");
+    if(id!=="all")next.searchParams.set("category",id);next.hash="";
+    try{history.replaceState(null,"",next.pathname+next.search)}catch{}
+    draw();
+  }
+  document.querySelectorAll("[data-pub-category]").forEach(b=>b.addEventListener("click",()=>selectCategory(b.dataset.pubCategory)));
+  document.querySelectorAll('#awards a[href^="#"]').forEach(a=>a.addEventListener("click",()=>{if(!$(a.hash.slice(1)))selectCategory("all")}));
   draw();
 }
 function research(){
