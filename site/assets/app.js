@@ -278,7 +278,7 @@ function about(){
   const awardRows=d.awards.slice().sort((a,b)=>b.year-a.year).map(x=>dated(esc(english(x.title)),x.year,subline(esc(english(x.event))))).join("");
   const updated=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d.updated+"-01T00:00:00Z"));
   const references=(d.references||[]).map(x=>'<p class="cv-reference"><strong>'+esc(english(x.name))+'</strong>'+ (x.affiliation?' · '+esc(english(x.affiliation)):"")+(x.email?'<br>'+plainLink("mailto:"+x.email,x.email):"")+'</p>').join("");
-  $("main").innerHTML='<section class="page-intro cv-toolbar"><div class="wrap"><div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=46" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div></div></section>'+
+  $("main").innerHTML='<section class="page-intro cv-toolbar"><div class="wrap"><div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=47" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div></div></section>'+
     '<article class="academic-cv" aria-label="Curriculum vitae"><header class="cv-document-header"><div class="cv-name">'+esc(p.name.replace(/,\s*Ph\.D\.$/,""))+'</div></header>'+
     cvSection("Contact Information",contact)+
     cvSection("Research Interests",'<p>'+d.topics.map(x=>esc(x.subtitle||english(x.title))).join(", ")+'.</p>')+
