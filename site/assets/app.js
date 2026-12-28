@@ -226,19 +226,21 @@ function about(){
   const educationRows=education.map(x=>{
     const inst=esc(english(x.homeInstitution||x.institution)),aff=esc(english(x.homeAffiliation));
     const details=[];
-    if(x.thesis)details.push('Thesis: '+plainLink(x.url,x.thesis));
+    if(x.thesis)details.push('Thesis: '+esc(x.thesis));
     if(x.detail){let detail=english(x.detail);if(x.labName)detail=detail.replace(" · "+x.labName,"");details.push(esc(detail));}
     const degree=english(x.position).replace(/^(B\.S\.|Ph\.D\.) in .+$/,"$1");
     return dated(esc(degree),x.period,subline(inst+(aff&&!degree.includes(english(x.homeAffiliation))?' · '+aff:""))+(details.length?'<ul class="cv-detail-list">'+details.map(s=>'<li>'+s+'</li>').join("")+'</ul>':""));
   }).join("");
   // One chronology for employment, research and teaching. The degree itself remains in Education.
   const experiences=[
-    ...employment.map((x,i)=>({period:x.period,title:english(x.position),institution:english(x.homeInstitution||x.institution)+(x.homeAffiliation?" · "+english(x.homeAffiliation):""),description:i===0?english(p.bio).replace(/^Haeseong Lee, Ph\.D\., develops /,"Research on ").replace("His research integrates","Integrates"):""})),
+    ...employment.map(x=>({period:x.period,title:english(x.position),institution:english(x.homeInstitution||x.institution)+(x.homeAffiliation?" · "+english(x.homeAffiliation):"")})),
     ...education.filter(x=>x.thesis).map(x=>({period:x.period,title:"Doctoral Research",institution:[english(x.labName),english(x.homeInstitution||x.institution)].filter(Boolean).join(" · "),description:"Search trajectory design and contact-state estimation for dual-manipulator assembly."})),
     ...d.activities.map(x=>({period:x.period,title:english(x.homeRole||x.title),institution:[english(x.homeInstitution||x.organization),english(x.homeCourse)].filter(Boolean).join(" · ")}))
   ];
+  // Reverse chronology by appointment/activity start date; current appointments first.
+  const experienceStart=x=>{const s=english(x.period);if(/present/i.test(s))return Infinity;const m=s.match(/(\d{4})(?:\.\s*(\d{1,2})\.)?/);return m?Number(m[1])*100+Number(m[2]||0):0;};
   const seenExperience=new Set();
-  const experienceRows=newest(experiences).filter(x=>{const key=[x.title,x.institution,english(x.period)].join("|").toLowerCase();if(seenExperience.has(key))return false;seenExperience.add(key);return true;}).map(x=>dated(esc(x.title),x.period,subline(esc(x.institution))+(x.description?'<p class="cv-research-description">'+esc(x.description)+'</p>':""))).join("");
+  const experienceRows=experiences.slice().sort((a,b)=>experienceStart(b)-experienceStart(a)).filter(x=>{const key=[x.title,x.institution,english(x.period)].join("|").toLowerCase();if(seenExperience.has(key))return false;seenExperience.add(key);return true;}).map(x=>dated(esc(x.title),x.period,subline(esc(x.institution))+(x.description?'<p class="cv-research-description">'+esc(x.description)+'</p>':""))).join("");
   // IEEE-style initials + surname, preserving all available authors for an academic CV.
   const ieeeName=name=>{
     const words=name.trim().split(/\s+/),surname=words.pop()||"";
@@ -266,7 +268,7 @@ function about(){
     const records=sorted.filter(x=>x.scope===scope&&x.kind===kind);
     return records.length?'<div class="cv-pub-group"><h3>'+esc(title)+'</h3><ol class="cv-citations">'+records.map((x,i)=>pub(x,records.length-i,label)).join("")+'</ol></div>':"";
   };
-  const pubs='<p class="cv-author-key">(*: Corresponding author, †: Co-first authors)</p>'+pubGroup("International Journals","international","journal","J")+
+  const pubs='<p class="cv-author-key"><em>(*: Corresponding author, †: Co-first authors)</em></p>'+pubGroup("International Journals","international","journal","J")+
     pubGroup("International Conferences","international","conference","C")+
     pubGroup("Domestic Journals (in Korean)","domestic","journal","DJ")+
     pubGroup("Domestic Conferences (in Korean)","domestic","conference","DC")+
@@ -276,7 +278,7 @@ function about(){
   const awardRows=d.awards.slice().sort((a,b)=>b.year-a.year).map(x=>dated(esc(english(x.title)),x.year,subline(esc(english(x.event))))).join("");
   const updated=new Intl.DateTimeFormat("en-US",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(d.updated+"-01T00:00:00Z"));
   const references=(d.references||[]).map(x=>'<p class="cv-reference"><strong>'+esc(english(x.name))+'</strong>'+ (x.affiliation?' · '+esc(english(x.affiliation)):"")+(x.email?'<br>'+plainLink("mailto:"+x.email,x.email):"")+'</p>').join("");
-  $("main").innerHTML='<section class="page-intro cv-toolbar"><div class="wrap"><div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=45" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div></div></section>'+
+  $("main").innerHTML='<section class="page-intro cv-toolbar"><div class="wrap"><div class="cv-page-actions"><a class="button primary" id="download-cv" href="assets/Haeseong_Lee_CV.pdf?v=46" download="Haeseong_Lee_CV.pdf">Download PDF</a><button class="button outline" id="print-cv" type="button">Print / Save PDF</button></div></div></section>'+
     '<article class="academic-cv" aria-label="Curriculum vitae"><header class="cv-document-header"><div class="cv-name">'+esc(p.name.replace(/,\s*Ph\.D\.$/,""))+'</div></header>'+
     cvSection("Contact Information",contact)+
     cvSection("Research Interests",'<p>'+d.topics.map(x=>esc(x.subtitle||english(x.title))).join(", ")+'.</p>')+
