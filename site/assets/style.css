@@ -626,7 +626,7 @@ body[data-page="research"] .research-video-grid .media-info h3{font-size:14px}
 .publication-bookmarks a:hover{background:#e8eef7}
 .publication-bookmarks a.active{background:#173653;color:#fff;border-color:#173653}
 .publication-bookmarks a:focus-visible{outline:2px solid #345e8c;outline-offset:2px}
-body[data-page="publications"] .pub-category-overview{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr)}
+body[data-page="publications"] .pub-category-overview{grid-template-columns:repeat(3,minmax(0,1fr))}
 body[data-page="publications"] .pub-category-item[data-category-card="domestic"]{border-right:0}
 .patent-section{scroll-margin-top:100px}
 .patent-detail-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;padding:27px 29px;border:1px solid #dce3ec;border-radius:9px;background:#fff;align-items:start}
@@ -654,12 +654,16 @@ body[data-page="publications"] .pub-category-item[data-category-card="domestic"]
 .patent-demo-caption .patent-links a{font-size:13px}
 @media(max-width:890px){.patent-detail-card{grid-template-columns:1fr;gap:21px;padding:21px}.patent-demo{max-width:100%}}
 @media(max-width:730px){
-  body[data-page="publications"] .pub-category-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body[data-page="publications"] .pub-category-item:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid #dce3ec}
-  body[data-page="publications"] .pub-category-item:nth-child(2){border-right:1px solid #dce3ec}
-  body[data-page="publications"] .pub-category-item:nth-child(n+2){border-bottom:0}
+  body[data-page="publications"] .pub-category-item{grid-column:auto;border-bottom:0;border-right:1px solid #dce3ec}
+  body[data-page="publications"] .pub-category-item:last-child{border-right:0}
   .publication-bookmarks{margin-bottom:19px}
   .publication-bookmarks a{min-width:110px;height:40px;padding:8px 17px;font-size:14px}
   .patent-detail-card{padding:16px}
   .patent-detail-card h2{font-size:1.42rem}
+}
+
+@media(max-width:540px){
+  body[data-page="publications"] .pub-category-overview{grid-template-columns:minmax(0,1fr)}
+  body[data-page="publications"] .pub-category-item{border-right:0;border-bottom:1px solid #dce3ec}
+  body[data-page="publications"] .pub-category-item:last-child{border-bottom:0}
 }
