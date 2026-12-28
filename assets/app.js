@@ -54,8 +54,14 @@ function career(compact=false){
   const degreeLabel=v=>String(ct(v)).replace(/^(B\.S\.|Ph\.D\.) in .+$/,"$1");
   if(page==="index"){
     const teaching=d.activities.filter(x=>x.showHome).map(x=>({period:x.period,position:x.homeRole,institution:x.homeInstitution,homeAffiliation:x.homeCourse,type:"teaching"}));
-    const rows=[...p.career,...teaching].sort((a,b)=>Number(String(ct(b.period)).match(/\d{4}/)?.[0]||0)-Number(String(ct(a.period)).match(/\d{4}/)?.[0]||0));
-    return '<div class="career-list">'+rows.map(e=>'<article class="career-entry"><time>'+esc(ct(e.period))+'</time><div class="career-entry-main"><h3>'+esc(ct(e.homeInstitution||e.institution))+'</h3><p class="career-role">'+esc(degreeLabel(e.position))+'</p>'+(e.homeAffiliation?'<p class="career-affiliation">'+esc(ct(e.homeAffiliation))+'</p>':"")+(e.detail?'<p class="detail">'+careerDetail(e)+'</p>':"")+(e.thesis?thesisMarkup(e):"")+'</div></article>').join("")+'</div>';
+    const latestDate=e=>{
+      const s=String(ct(e.period));if(/present|현재/i.test(s))return Infinity;
+      const dates=[...s.matchAll(/(\d{4})\.?\s*(\d{1,2})?\.?/g)],last=dates.at(-1);
+      return last?Number(last[1])*100+Number(last[2]||12):0;
+    };
+    const periodMarkup=e=>{const parts=String(ct(e.period)).split(" - ");return parts.length===2?'<span class="date-start">'+esc(parts[0])+'</span> <span class="date-end">- '+esc(parts[1])+'</span>':esc(parts[0]);};
+    const rows=[...p.career,...teaching].sort((a,b)=>latestDate(b)-latestDate(a));
+    return '<div class="career-list">'+rows.map(e=>'<article class="career-entry"><time>'+periodMarkup(e)+'</time><div class="career-entry-main"><h3>'+esc(ct(e.homeInstitution||e.institution))+'</h3><p class="career-role">'+esc(degreeLabel(e.position))+'</p>'+(e.homeAffiliation?'<p class="career-affiliation">'+esc(ct(e.homeAffiliation))+'</p>':"")+(e.detail?'<p class="detail">'+careerDetail(e)+'</p>':"")+(e.thesis?thesisMarkup(e):"")+'</div></article>').join("")+'</div>';
   }
   return '<div class="career-list">'+p.career.map(e=>'<article class="career-entry"><time>'+esc(ct(e.period))+'</time><div><h3>'+esc(degreeLabel(e.position))+'</h3><p>'+esc(ct(e.institution))+'</p>'+(!compact&&e.detail?'<p class="detail">'+careerDetail(e)+'</p>':"")+(!compact&&e.thesis?thesisMarkup(e):"")+'</div></article>').join("")+'</div>';
 }

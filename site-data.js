@@ -24,8 +24,8 @@ window.SITE_DATA = {
     "career": [
       {
         "period": {
-          "ko": "2025.09 – 현재",
-          "en": "Sep. 2025 – Present"
+          "ko": "2025. 9. - 현재",
+          "en": "2025. 9. - Present"
         },
         "position": {
           "ko": "Research Fellow",
@@ -41,8 +41,8 @@ window.SITE_DATA = {
       },
       {
         "period": {
-          "ko": "2025",
-          "en": "2025"
+          "ko": "2019. 3. - 2025. 8.",
+          "en": "2019. 3. - 2025. 8."
         },
         "position": {
           "ko": "로봇공학 박사",
@@ -66,8 +66,8 @@ window.SITE_DATA = {
       },
       {
         "period": {
-          "ko": "2019",
-          "en": "2019"
+          "ko": "2012. 3. - 2019. 2.",
+          "en": "2012. 3. - 2019. 2."
         },
         "position": {
           "ko": "공학 학사",
@@ -1002,7 +1002,7 @@ window.SITE_DATA = {
       }
     },
     {
-      "period": "2024",
+      "period": "2024. 4.",
       "title": {
         "ko": "홍익대학교 휴먼-로봇 인터렉션디자인 특강",
         "en": "Guest lecture, Human–Robot Interaction Design, Hongik University"
