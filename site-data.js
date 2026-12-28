@@ -52,8 +52,8 @@ window.SITE_DATA = {
         },
         "type": "education",
         "detail": {
-          "ko": "지도교수: 박재흥 교수 · DYROS",
-          "en": "Advisor: the late Prof. Jaeheung Park · Dynamic Robotics Systems (DYROS) Lab"
+          "ko": "지도교수: 박재흥 교수 · Dynamic Robotics Systems (DYROS) Lab",
+          "en": "Advisor: Prof. Jaeheung Park · Dynamic Robotics Systems (DYROS) Lab"
         },
         "thesis": "Search trajectory design and contact state estimation for assembly tasks using dual-manipulator system",
         "url": "https://dl.nanet.go.kr/detail/KDMT12026000014088",
@@ -680,7 +680,13 @@ window.SITE_DATA = {
         "source": "Mokpo National University · public forum poster (via Newspim)",
         "url": "https://www.newspim.com/news/view/20260313000663",
         "note": "Related public industry event; not a project deliverable"
-      }
+      },
+      "relatedLinks": [
+        {
+          "title": "Newspim · 2026 Shipbuilding Industry AX Forum (related event)",
+          "url": "https://www.newspim.com/news/view/20260313000663"
+        }
+      ]
     },
     {
       "id": "samsung-ds",
@@ -702,7 +708,12 @@ window.SITE_DATA = {
       "publicScope": "",
       "sourceUrl": "",
       "sourceLabel": "",
-      "relatedPaperId": ""
+      "relatedPaperId": "",
+      "partner": {
+        "name": "Samsung Electronics",
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
+        "source": "https://www.samsung.com/sec/about-us/brand-identity/logo/"
+      }
     },
     {
       "id": "hyundai",
@@ -724,7 +735,12 @@ window.SITE_DATA = {
       "publicScope": "",
       "sourceUrl": "",
       "sourceLabel": "",
-      "relatedPaperId": ""
+      "relatedPaperId": "",
+      "partner": {
+        "name": "Hyundai Motor Company",
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/4/44/Hyundai_Motor_Company_logo.svg",
+        "source": "https://www.hyundai.com/kr/ko/info/ci"
+      }
     },
     {
       "id": "samsung-da",
@@ -746,7 +762,12 @@ window.SITE_DATA = {
       "publicScope": "",
       "sourceUrl": "",
       "sourceLabel": "",
-      "relatedPaperId": ""
+      "relatedPaperId": "",
+      "partner": {
+        "name": "Samsung Electronics",
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Samsung_wordmark.svg",
+        "source": "https://www.samsung.com/sec/about-us/brand-identity/logo/"
+      }
     },
     {
       "id": "sdx",
@@ -776,7 +797,13 @@ window.SITE_DATA = {
         "source": "GIST AI Lab",
         "url": "https://ailab.gist.ac.kr/projects/sdx-open-simulator/",
         "note": "Official project overview"
-      }
+      },
+      "relatedLinks": [
+        {
+          "title": "ETRI · First-year project technical report",
+          "url": "https://ksp.etri.re.kr/ksp/report/read?id=38021"
+        }
+      ]
     },
     {
       "id": "humanoid",
@@ -837,6 +864,11 @@ window.SITE_DATA = {
         "source": "Journal of Korea Robotics Society",
         "sourceUrl": "https://jkros.org/_common/do.php?a=full&aidx=41647&b=12&bidx=3777",
         "note": "Experiment video linked in the POSCO-funded paper"
+      },
+      "partner": {
+        "name": "POSCO",
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/0/05/POSCO_logo.svg",
+        "source": "https://www.posco.co.kr/homepage/docs/kor7/jsp/company/posco/s91a1000081c.jsp"
       }
     },
     {
@@ -856,10 +888,19 @@ window.SITE_DATA = {
       "status": "completed",
       "category": "industry",
       "description": "Implementation and experimental testing of machine-learning algorithms for robotic picking.",
-      "publicScope": "",
-      "sourceUrl": "",
-      "sourceLabel": "",
-      "relatedPaperId": ""
+      "publicScope": {
+        "en": "The company's public history records a collaboration project with Seoul National University in 2021 and subsequent development of AI piece-picking algorithms. Individual project outcomes are not independently attributed.",
+        "ko": "공식 회사 연혁에서 2021년 서울대학교 산학협력 및 AI 낱개피킹 알고리즘 개발을 확인할 수 있습니다."
+      },
+      "sourceUrl": "https://www.roboe.ai/en",
+      "sourceLabel": "Roboe Technologies · company history (SNU industry–academia collaboration)",
+      "relatedPaperId": "",
+      "partner": {
+        "name": "Roboe Technologies",
+        "logo": "https://www.roboe.ai/favicon.ico",
+        "source": "https://www.roboe.ai/en",
+        "icon": true
+      }
     },
     {
       "id": "assembly",
@@ -890,7 +931,13 @@ window.SITE_DATA = {
         "source": "Intelligent Service Robotics (2022)",
         "sourceUrl": "https://doi.org/10.1007/s11370-022-00427-5",
         "note": "Related research by Dr. Lee; project funding link is not verified"
-      }
+      },
+      "relatedLinks": [
+        {
+          "title": "Related research · Robotic furniture assembly (2022)",
+          "url": "https://doi.org/10.1007/s11370-022-00427-5"
+        }
+      ]
     }
   ],
   "featuredProjects": [
@@ -934,14 +981,49 @@ window.SITE_DATA = {
   "activities": [
     {
       "period": "2021 – 2025",
-      "title": "DYROS Robotics Boot Camp I"
+      "title": "DYROS Robotics Boot Camp I",
+      "organization": "Dynamic Robotics Systems (DYROS) Lab, Seoul National University",
+      "description": "A hands-on robotics software program for researchers entering robotics. The curriculum covers Linux, CMake, ROS 2, robot simulation and ROS 2 integration, and robot manipulation with MoveIt 2.",
+      "topics": [
+        "Linux & CMake",
+        "ROS 2",
+        "Robot simulation",
+        "MoveIt 2"
+      ],
+      "sources": [
+        {
+          "title": "SNU · Summer 2025 official program",
+          "url": "https://convergence.snu.ac.kr/wp-content/uploads/sites/214/2025/06/DYROS-%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84_%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A02025%EB%85%84%EB%8F%84-%ED%95%98%EA%B3%84_PDF.pdf"
+        },
+        {
+          "title": "Korea Robotics Society · 2024 announcement",
+          "url": "https://kros.org/board/board.asp?Action=content&B_CATE=BBS2&GotoPage=3&b_code=2395"
+        },
+        {
+          "title": "DYROS Lab",
+          "url": "https://dyros.snu.ac.kr/"
+        }
+      ],
+      "media": {
+        "type": "image",
+        "image": "assets/dyros-bootcamp-2025.png",
+        "title": "DYROS Robotics Boot Camp · Summer 2025",
+        "source": "Seoul National University · official announcement",
+        "url": "https://convergence.snu.ac.kr/wp-content/uploads/sites/214/2025/06/DYROS-%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84_%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A02025%EB%85%84%EB%8F%84-%ED%95%98%EA%B3%84_PDF.pdf",
+        "sourceUrl": "https://convergence.snu.ac.kr/wp-content/uploads/sites/214/2025/06/DYROS-%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84_%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A02025%EB%85%84%EB%8F%84-%ED%95%98%EA%B3%84_PDF.pdf",
+        "note": "Official program announcement. Curriculum may vary by year."
+      }
     },
     {
       "period": "2024",
       "title": {
         "ko": "홍익대학교 휴먼-로봇 인터렉션디자인 특강",
         "en": "Guest lecture, Human–Robot Interaction Design, Hongik University"
-      }
+      },
+      "showHome": true,
+      "homeRole": "Guest Lecturer",
+      "homeCourse": "Human–Robot Interaction Design",
+      "homeInstitution": "Hongik University"
     }
   ],
   "nav": [
@@ -976,8 +1058,8 @@ window.SITE_DATA = {
     {
       "page": "achievements",
       "label": {
-        "ko": "Activities",
-        "en": "Activities"
+        "en": "EDU Program",
+        "ko": "EDU Program"
       }
     },
     {
@@ -1056,6 +1138,54 @@ window.SITE_DATA = {
         "en": ""
       },
       "paperId": "furniture"
+    },
+    {
+      "id": "video-avatar-learning",
+      "category": "video",
+      "title": {
+        "en": "Humanoid Imitation Learning Using an Avatar System",
+        "ko": "아바타 시스템을 이용한 휴머노이드의 모방 학습"
+      },
+      "date": "2025",
+      "source": "Korea Robotics Society · Walking & Manipulation Technology Group",
+      "url": "https://www.youtube.com/watch?v=_4Y2A5Whddw",
+      "image": "",
+      "description": {
+        "en": "Research presentation by Haeseong Lee, Seoul National University (Prof. Jaeheung Park’s lab).",
+        "ko": "서울대학교 이해성 학생의 연구 발표 (박재흥 교수 연구실)."
+      }
+    },
+    {
+      "id": "video-dyros-memorial",
+      "category": "video",
+      "title": {
+        "en": "Seoul National University Pays Tribute to a Late Professor",
+        "ko": "서울대가 갑자기 떠난 교수를 추모하는 방식"
+      },
+      "date": "",
+      "source": "SNU Robotics Institute · YouTube Shorts",
+      "url": "https://youtube.com/shorts/LOosPXlCS30",
+      "image": "",
+      "description": {
+        "en": "A memorial short shared by the Seoul National University Robotics Institute.",
+        "ko": "서울대학교 로봇연구소의 추모 영상."
+      }
+    },
+    {
+      "id": "video-dog-rehab",
+      "category": "video",
+      "title": {
+        "en": "Gait Rehabilitation Robot for Companion Dogs",
+        "ko": "반려견을 위한 보행재활 로봇"
+      },
+      "date": "2018",
+      "source": "Haeseong Lee · YouTube",
+      "url": "https://www.youtube.com/watch?v=CBzfYYoVaw8",
+      "image": "",
+      "description": {
+        "en": "An HRR Lab project on rehabilitation robotics for dogs recovering from surgery.",
+        "ko": "수술 후 반려견의 보행 재활을 위한 HRR Lab 프로젝트."
+      }
     }
   ],
   "researchFigures": [
