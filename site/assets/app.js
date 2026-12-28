@@ -68,7 +68,7 @@ function careerDetail(e){
  return esc(detail);
 }
 function thesisMarkup(e){
- return '<div class="thesis thesis-compact"><span>Dissertation</span><a class="text-link" href="'+safe(e.url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.thesis)+'</a></div>';
+ return '<div class="thesis thesis-compact"><span>Thesis</span><a class="text-link" href="'+safe(e.url)+'" target="_blank" rel="noopener noreferrer">'+esc(e.thesis)+'</a></div>';
 }
 function career(){
   const ct=t;
