@@ -408,3 +408,48 @@ html[lang=en] .credo>p:first-child,.credo>p:first-child{text-wrap:balance;word-b
 /* Awards sit directly above the publication filters. */
 body[data-page="publications"] .research-awards{margin:0 0 23px}
 body[data-page="publications"] .research-awards .section-heading{margin-bottom:12px}
+
+/* 2026-12 refinement: fit the memorial to its two lines; preserve mobile line flow. */
+.credo:not(.credo-full){container-type:normal;display:inline-block;width:max-content;max-width:100%;padding:9px 13px;margin-top:15px;box-sizing:border-box;background:#d7dbe0}
+html[lang=en] .credo:not(.credo-full)>p:first-child,.credo:not(.credo-full)>p:first-child{font-size:.79rem;line-height:1.75;color:#535c68;font-weight:400;letter-spacing:-.018em;text-wrap:wrap;word-break:keep-all;overflow-wrap:break-word}
+.credo:not(.credo-full) .credo-line{display:block;white-space:normal}
+.home-teaching{border-top:1px solid var(--line);padding:10px 0 2px}
+.home-teaching>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:13px;align-items:start}
+.home-teaching time{font-size:.82rem;font-weight:650;color:#52657a}
+.home-teaching p{margin:0;line-height:1.4}
+.home-teaching p strong{display:block;font-size:.88rem;color:var(--navy);font-weight:700}
+.home-teaching p span{display:block;font-size:.8rem;color:#52657a;margin-top:3px}
+.citation-metric{min-height:64px;padding:9px 6px;gap:5px}
+.citation-unverified{min-height:48px;background:#f7f8fa}
+.citation-unverified .citation-value{font-size:1.35rem}
+.industry-banner{grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);gap:28px;background:#183354;padding:24px 28px;align-items:center}
+.industry-summary h2{font-size:1.45rem;margin:0 0 5px}
+.industry-summary p{font-size:.88rem;line-height:1.5;margin-bottom:16px}
+.project-totals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.project-totals>div{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:12px 15px;border-radius:7px;border:1px solid #617995;background:#ffffff0c;min-width:0}
+.project-totals strong{font:500 2.6rem/1 Georgia,serif;font-variant-numeric:tabular-nums;color:white}
+.project-totals span{font-size:.88rem;font-weight:680;margin-top:6px}
+.project-totals .industry-projects{background:#e9eff6;color:#183354;border-color:#d6e1ef}
+.project-totals .industry-projects strong{color:#183354}
+.consortium-note{display:block;color:#cedbec;margin-top:9px;font-size:.77rem}
+.industry-partners h3{color:#e0e9f3;font-size:.83rem;letter-spacing:.025em;margin:0 0 9px}
+.industry-partners .partner-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+.industry-partners .partner-list a{display:flex;align-items:center;gap:8px;padding:7px 8px;min-width:0;border-radius:5px;background:#fff;color:#193653;border:1px solid #d7e2ec;font-size:.76rem;line-height:1.3;text-decoration:none}
+.industry-partners .partner-list a:hover{background:#edf4fa;color:#193653}
+.partner-logo{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#fff;min-width:0;width:84px;height:34px;border-radius:4px;padding:7px 6px;border:1px solid #e3e8ef}
+.partner-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.partner-logo[hidden]{display:none}
+.partner-logo.partner-icon{width:35px;padding:3px}
+.industry-partners .partner-logo{width:66px;height:27px;padding:4px;border:0}
+.industry-partners .partner-logo.partner-icon{width:28px;padding:2px}
+.project-organization{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.project-organization .project-org{margin:0}
+.project-source-links{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.source-chip{display:inline-flex;align-items:center;font-size:.78rem;font-weight:650;padding:5px 9px;border:1px solid #d9e3ee;border-radius:5px;background:#f5f8fb;color:#345b80;line-height:1.4;text-decoration:none}
+.source-chip:hover{text-decoration:underline;background:#e9f0f7}
+.edu-card h2{font-size:1.4rem;margin:0;line-height:1.4}
+.edu-card .project-media-visual{aspect-ratio:4/3}
+.edu-card .research-inline{margin:0}
+.edu-card .edu-note{margin-top:5px;font-size:.78rem}
+@media(max-width:890px){.industry-banner{grid-template-columns:1fr;gap:19px}.industry-partners .partner-list{grid-template-columns:repeat(2,minmax(0,1fr))}.home-teaching>div{grid-template-columns:140px minmax(0,1fr)}}
+@media(max-width:620px){.credo:not(.credo-full){padding:9px 12px;max-width:100%}.credo:not(.credo-full) .credo-line{display:inline}.home-teaching>div{grid-template-columns:83px minmax(0,1fr);gap:9px}.industry-banner{padding:18px}.project-totals>div{padding:11px 12px}.project-totals strong{font-size:2.35rem}.industry-partners .partner-list a{flex-wrap:wrap;gap:4px}.publication .citation-metric{min-height:59px}.publication .citation-unverified{min-height:46px}}
