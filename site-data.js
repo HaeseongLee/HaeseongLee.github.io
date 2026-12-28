@@ -35,7 +35,9 @@ window.SITE_DATA = {
           "ko": "서울대학교 인공지능연구원",
           "en": "Artificial Intelligence Institute (AIIS), Seoul National University"
         },
-        "type": "employment"
+        "type": "employment",
+        "homeInstitution": "Seoul National University",
+        "homeAffiliation": "Artificial Intelligence Institute (AIIS)"
       },
       {
         "period": {
@@ -55,11 +57,12 @@ window.SITE_DATA = {
           "ko": "지도교수: 박재흥 교수 · Dynamic Robotics Systems (DYROS) Lab",
           "en": "Advisor: Prof. Jaeheung Park · Dynamic Robotics Systems (DYROS) Lab"
         },
-        "thesis": "Search trajectory design and contact state estimation for assembly tasks using dual-manipulator system",
+        "thesis": "Search Trajectory Design and Contact State Estimation for Assembly Tasks using Dual-manipulator System",
         "url": "https://dl.nanet.go.kr/detail/KDMT12026000014088",
         "labName": "Dynamic Robotics Systems (DYROS) Lab",
         "labUrl": "https://dyros.snu.ac.kr/",
-        "thesisShort": "Dual-arm assembly: search trajectories & contact-state estimation"
+        "thesisPdf": "https://s-space.snu.ac.kr/bitstream/10371/229164/1/000000191028.pdf",
+        "homeAffiliation": "Department of Intelligence and Information"
       },
       {
         "period": {
@@ -74,7 +77,8 @@ window.SITE_DATA = {
           "ko": "서울과학기술대학교",
           "en": "Seoul National University of Science and Technology"
         },
-        "type": "education"
+        "type": "education",
+        "homeAffiliation": "Mechanical System Design Engineering"
       }
     ],
     "credo": {
@@ -116,13 +120,15 @@ window.SITE_DATA = {
       },
       "subtitle": "Contact-rich Manipulation",
       "intro": {
-        "ko": "위치 불확실성과 복잡한 접촉이 존재하는 환경에서 양팔 로봇, 매니퓰레이터 및 정밀 조립을 위한 탐색과 제어 전략을 연구합니다.",
-        "en": "Designing search and control strategies for precise assembly and coordinated manipulation under uncertainty and complex contact."
+        "ko": "불확실한 환경에서 정밀 조립과 협동 로봇 조작을 위한 탐색, 동작 계획 및 제어 전략과 공유 자율성, 정밀 조작을 지원하는 손·햅틱 인터페이스를 연구합니다.",
+        "en": "Designing search, motion planning, and control strategies for precise assembly and coordinated manipulation under uncertainty, including shared-autonomy methods and dexterous and haptic interfaces for physical interaction."
       },
       "keywords": [
         "Peg-in-hole",
         "Bimanual manipulation",
-        "Compliant control"
+        "Compliant control",
+        "Shared autonomy",
+        "Haptic interfaces"
       ]
     },
     {
@@ -133,30 +139,14 @@ window.SITE_DATA = {
       },
       "subtitle": "Learning-based Manipulation",
       "intro": {
-        "ko": "물리적 접촉 정보, 시각·언어 기반 모델, 강화학습을 결합해 로봇 조작 정책의 일반화와 작업 성공률 개선을 연구합니다.",
-        "en": "Combining physical contact information, vision-language models, and reinforcement learning to improve generalization and reliable task execution."
+        "ko": "접촉 정보와 시각·촉각 학습, 기반 모델, 로봇 학습을 결합하여 조작 정책의 일반화, 적응적 동작 생성, 지능형 원격조작을 연구합니다.",
+        "en": "Combining contact information, visual and tactile learning, foundation models, and robot learning to generalize manipulation policies, generate adaptive motions, and support intelligent teleoperation."
       },
       "keywords": [
-        "VLA",
+        "VLA / VLM",
         "Residual RL",
-        "Visuomotor policy"
-      ]
-    },
-    {
-      "id": "teleoperation",
-      "title": {
-        "ko": "원격 조작 및 공유 자율성",
-        "en": "Teleoperation & Shared Autonomy"
-      },
-      "subtitle": "Teleoperation & Shared Autonomy",
-      "intro": {
-        "ko": "인간의 조작 의도 추정, 가상 구속, 햅틱 인터페이스 및 손의 움직임 추정으로 정밀 원격 조작을 지원합니다.",
-        "en": "Supporting precision teleoperation through operator-intent estimation, virtual fixtures, haptic interfaces, and hand motion estimation."
-      },
-      "keywords": [
-        "Shared autonomy",
-        "Haptics",
-        "Virtual fixture"
+        "Visuomotor policy",
+        "Visuo-tactile learning"
       ]
     }
   ],
@@ -178,8 +168,7 @@ window.SITE_DATA = {
         "en": "Project page"
       },
       "topics": [
-        "learning",
-        "contact"
+        "learning"
       ],
       "summary": {
         "ko": "힘 정보를 활용한 잔차 강화학습 정책으로 VLA 모델의 접촉 작업 제어를 보완하고 실제 로봇 조립에 적용.",
@@ -198,7 +187,7 @@ window.SITE_DATA = {
       "role": "first",
       "status": "listed",
       "topics": [
-        "teleoperation"
+        "contact"
       ]
     },
     {
@@ -236,7 +225,6 @@ window.SITE_DATA = {
       "doi": "10.1007/s12555-026-00217-0",
       "video": "https://youtu.be/e6IdzzCse44",
       "topics": [
-        "teleoperation",
         "learning"
       ],
       "summary": {
@@ -263,7 +251,7 @@ window.SITE_DATA = {
       "status": "accepted",
       "url": "https://sites.google.com/robotics.snu.ac.kr/fcp/publications/articles",
       "topics": [
-        "teleoperation"
+        "contact"
       ]
     },
     {
@@ -278,7 +266,6 @@ window.SITE_DATA = {
       "role": "corresponding",
       "status": "accepted",
       "topics": [
-        "teleoperation",
         "learning"
       ]
     },
@@ -294,7 +281,6 @@ window.SITE_DATA = {
       "role": "corresponding",
       "status": "accepted",
       "topics": [
-        "contact",
         "learning"
       ]
     },
@@ -311,7 +297,6 @@ window.SITE_DATA = {
       "status": "published",
       "url": "https://dblp.org/rec/conf/iros/KimJCLP26",
       "topics": [
-        "contact",
         "learning"
       ],
       "citations": {
@@ -383,7 +368,7 @@ window.SITE_DATA = {
       "status": "published",
       "doi": "10.1109/ACCESS.2026.3683430",
       "topics": [
-        "teleoperation"
+        "contact"
       ],
       "citations": {
         "count": 1,
@@ -405,8 +390,7 @@ window.SITE_DATA = {
       "status": "published",
       "doi": "10.1109/ICRA55743.2025.11128660",
       "topics": [
-        "estimation",
-        "learning"
+        "estimation"
       ],
       "summary": {
         "ko": "데이터 재구성 기반 이상 탐지로 접촉 상태의 전이를 추정하고 조립 작업의 단계 전환을 지원.",
@@ -564,8 +548,7 @@ window.SITE_DATA = {
       "role": "corresponding",
       "status": "listed",
       "topics": [
-        "learning",
-        "contact"
+        "learning"
       ],
       "url": "https://sigongji26a.icros.org/admin/proceedings/TableOfContents_web_2.asp",
       "linkLabel": {
@@ -1002,16 +985,20 @@ window.SITE_DATA = {
         {
           "title": "DYROS Lab",
           "url": "https://dyros.snu.ac.kr/"
+        },
+        {
+          "title": "SNU Engineering · Boot Camp activities",
+          "url": "https://webzine-eng.snu.ac.kr/web/vol123/sub0204.html"
         }
       ],
       "media": {
         "type": "image",
-        "image": "assets/dyros-bootcamp-2025.png",
-        "title": "DYROS Robotics Boot Camp · Summer 2025",
-        "source": "Seoul National University · official announcement",
-        "url": "https://convergence.snu.ac.kr/wp-content/uploads/sites/214/2025/06/DYROS-%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84_%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A02025%EB%85%84%EB%8F%84-%ED%95%98%EA%B3%84_PDF.pdf",
-        "sourceUrl": "https://convergence.snu.ac.kr/wp-content/uploads/sites/214/2025/06/DYROS-%EB%A1%9C%EB%B3%B4%ED%8B%B1%EC%8A%A4-%EB%B6%80%ED%8A%B8%EC%BA%A0%ED%94%84_%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A02025%EB%85%84%EB%8F%84-%ED%95%98%EA%B3%84_PDF.pdf",
-        "note": "Official program announcement. Curriculum may vary by year."
+        "image": "https://webzine-eng.snu.ac.kr/web/vol123/img/sub0204_04.jpg",
+        "title": "DYROS Robotics Boot Camp · Simulation exercises",
+        "source": "SNU College of Engineering Webzine · source: DYROS Lab",
+        "url": "https://webzine-eng.snu.ac.kr/web/vol123/sub0204.html",
+        "sourceUrl": "https://webzine-eng.snu.ac.kr/web/vol123/sub0204.html",
+        "note": "Actual program exercise screenshots"
       }
     },
     {
@@ -1072,14 +1059,30 @@ window.SITE_DATA = {
   ],
   "media": [
     {
+      "id": "video-dyros-memorial",
+      "category": "video",
+      "title": {
+        "en": "Seoul National University Pays Tribute to a Late Professor",
+        "ko": "서울대가 갑자기 떠난 교수를 추모하는 방식"
+      },
+      "date": "2026-09-04",
+      "source": "SNU Robotics Institute · YouTube Shorts",
+      "url": "https://youtube.com/shorts/LOosPXlCS30",
+      "image": "",
+      "description": {
+        "en": "A memorial short shared by the Seoul National University Robotics Institute.",
+        "ko": "서울대학교 로봇연구소의 추모 영상."
+      }
+    },
+    {
       "id": "video-cavf",
       "category": "video",
       "title": {
         "ko": "Software-Defined Context-Aware Virtual Fixture for Teleoperation via Vision-Language Model",
         "en": "Software-Defined Context-Aware Virtual Fixture for Teleoperation via Vision-Language Model"
       },
-      "date": "2026",
-      "source": "YouTube",
+      "date": "2026-05-29",
+      "source": "DYROS",
       "url": "https://youtu.be/e6IdzzCse44",
       "image": "",
       "description": {
@@ -1095,8 +1098,8 @@ window.SITE_DATA = {
         "ko": "Search Strategy for Layered Peg-in-Hole Using Dual Manipulator System",
         "en": "Search Strategy for Layered Peg-in-Hole Using Dual Manipulator System"
       },
-      "date": "2026",
-      "source": "YouTube",
+      "date": "2026-05-03",
+      "source": "DYROS",
       "url": "https://www.youtube.com/watch?v=nfNiaZm7hW4",
       "image": "",
       "description": {
@@ -1106,47 +1109,13 @@ window.SITE_DATA = {
       "paperId": "layered"
     },
     {
-      "id": "video-gmm",
-      "category": "video",
-      "title": {
-        "ko": "Contact State Estimation for Peg-in-Hole Assembly Using Gaussian Mixture Model",
-        "en": "Contact State Estimation for Peg-in-Hole Assembly Using Gaussian Mixture Model"
-      },
-      "date": "2022",
-      "source": "YouTube",
-      "url": "https://www.youtube.com/watch?v=pNp4c99U1r8",
-      "image": "",
-      "description": {
-        "ko": "",
-        "en": ""
-      },
-      "paperId": "gmm"
-    },
-    {
-      "id": "video-furniture",
-      "category": "video",
-      "title": {
-        "ko": "Robotic furniture assembly: task abstraction, motion planning, and control",
-        "en": "Robotic furniture assembly: task abstraction, motion planning, and control"
-      },
-      "date": "2022",
-      "source": "YouTube",
-      "url": "https://youtu.be/iy6f0gsi3Uc",
-      "image": "",
-      "description": {
-        "ko": "",
-        "en": ""
-      },
-      "paperId": "furniture"
-    },
-    {
       "id": "video-avatar-learning",
       "category": "video",
       "title": {
         "en": "Humanoid Imitation Learning Using an Avatar System",
         "ko": "아바타 시스템을 이용한 휴머노이드의 모방 학습"
       },
-      "date": "2025",
+      "date": "2025-04-15",
       "source": "Korea Robotics Society · Walking & Manipulation Technology Group",
       "url": "https://www.youtube.com/watch?v=_4Y2A5Whddw",
       "image": "",
@@ -1156,20 +1125,84 @@ window.SITE_DATA = {
       }
     },
     {
-      "id": "video-dyros-memorial",
+      "id": "video-coil",
       "category": "video",
       "title": {
-        "en": "Seoul National University Pays Tribute to a Late Professor",
-        "ko": "서울대가 갑자기 떠난 교수를 추모하는 방식"
+        "en": "Development of Collaborative Dual Manipulator System for Packaging Industrial Coils",
+        "ko": "산업용 코일 포장을 위한 협동 양팔 로봇 시스템의 개발"
       },
-      "date": "",
-      "source": "SNU Robotics Institute · YouTube Shorts",
-      "url": "https://youtube.com/shorts/LOosPXlCS30",
+      "date": "2023-12-17",
+      "source": "YouTube · research demonstration",
+      "url": "https://www.youtube.com/watch?v=QULDMJcQoSk",
       "image": "",
       "description": {
-        "en": "A memorial short shared by the Seoul National University Robotics Institute.",
-        "ko": "서울대학교 로봇연구소의 추모 영상."
-      }
+        "en": "Experimental video linked in the 2024 Journal of Korea Robotics Society article.",
+        "ko": "2024년 로봇학회 논문지에 연결된 코일 포장 실험 영상."
+      },
+      "paperId": "dom-coil",
+      "links": [
+        {
+          "title": "Published article (DOI)",
+          "url": "https://doi.org/10.7746/jkros.2024.19.3.236"
+        }
+      ]
+    },
+    {
+      "id": "video-furniture",
+      "category": "video",
+      "title": {
+        "ko": "Robotic furniture assembly: task abstraction, motion planning, and control",
+        "en": "Robotic furniture assembly: task abstraction, motion planning, and control"
+      },
+      "date": "2022-06-30",
+      "source": "Suhan Park · YouTube",
+      "url": "https://youtu.be/iy6f0gsi3Uc",
+      "image": "",
+      "description": {
+        "ko": "",
+        "en": ""
+      },
+      "paperId": "furniture",
+      "links": [
+        {
+          "title": "Published article (DOI)",
+          "url": "https://doi.org/10.1007/s11370-022-00427-5"
+        }
+      ]
+    },
+    {
+      "id": "video-gmm-extra",
+      "category": "video",
+      "title": {
+        "en": "Contact State Estimation for Peg-in-Hole Assembly Using Gaussian Mixture Model · Extra Example",
+        "ko": "접촉 상태 추정 연구 · 추가 실험"
+      },
+      "date": "2022-03-20",
+      "source": "DYROS",
+      "url": "https://www.youtube.com/watch?v=HWLEOPTVLEw",
+      "image": "",
+      "description": {
+        "en": "Additional experimental examples for the RA-L contact-state estimation study.",
+        "ko": "RA-L 접촉 상태 추정 연구의 추가 실험 영상."
+      },
+      "paperId": "gmm"
+    },
+    {
+      "id": "video-gmm",
+      "category": "video",
+      "title": {
+        "ko": "Contact State Estimation for Peg-in-Hole Assembly Using Gaussian Mixture Model",
+        "en": "Contact State Estimation for Peg-in-Hole Assembly Using Gaussian Mixture Model"
+      },
+      "date": "2022-03-13",
+      "source": "DYROS",
+      "url": "https://www.youtube.com/watch?v=pNp4c99U1r8",
+      "image": "",
+      "description": {
+        "en": "Research demonstration of the experimental results presented in the RA-L paper.",
+        "ko": "RA-L 논문에 제시한 실험 결과를 담은 연구 영상."
+      },
+      "paperId": "gmm"
     },
     {
       "id": "video-dog-rehab",
@@ -1178,7 +1211,7 @@ window.SITE_DATA = {
         "en": "Gait Rehabilitation Robot for Companion Dogs",
         "ko": "반려견을 위한 보행재활 로봇"
       },
-      "date": "2018",
+      "date": "2018-08-19",
       "source": "Haeseong Lee · YouTube",
       "url": "https://www.youtube.com/watch?v=CBzfYYoVaw8",
       "image": "",
@@ -1191,7 +1224,7 @@ window.SITE_DATA = {
   "researchFigures": [
     {
       "id": "fire-experiments",
-      "topicId": "contact",
+      "topicId": "learning",
       "paperId": "fire",
       "image": "assets/fire-experiments.png",
       "title": "FIRe · real-robot experiments",
@@ -1206,6 +1239,22 @@ window.SITE_DATA = {
       "title": "FIRe · method overview",
       "caption": "A frozen vision-language-action policy produces long-horizon action chunks; a force-aware residual policy corrects actions at control rate.",
       "sourceUrl": "https://rcilab.khu.ac.kr/FIRe/"
+    }
+  ],
+  "mediaResources": [
+    {
+      "title": "Search Trajectory Design and Contact State Estimation for Assembly Tasks using Dual-manipulator System",
+      "subtitle": "Doctoral dissertation · Haeseong Lee · Seoul National University · 2025",
+      "links": [
+        {
+          "title": "Full text · SNU S-Space",
+          "url": "https://s-space.snu.ac.kr/bitstream/10371/229164/1/000000191028.pdf"
+        },
+        {
+          "title": "National Assembly Library record",
+          "url": "https://dl.nanet.go.kr/detail/KDMT12026000014088"
+        }
+      ]
     }
   ]
 };
