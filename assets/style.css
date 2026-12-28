@@ -734,3 +734,10 @@ body[data-page="publications"] .pub-author-key+.pub-group{margin-top:0}
  .home-metric-heading>strong{font-size:2rem}
  .home-paper-stat{padding:7px 8px}
 }
+
+/* Home portrait: increased size while preserving its original aspect ratio. */
+body[data-page="index"] .profile-identity .portrait{width:175px}
+@media(max-width:1050px){body[data-page="index"] .profile-identity .portrait{width:143px}}
+@media(max-width:890px){body[data-page="index"] .profile-identity .portrait{width:165px}}
+@media(max-width:580px){body[data-page="index"] .profile-identity .portrait{width:120px}}
+@media(max-width:350px){body[data-page="index"] .profile-identity .portrait{width:103px}}
