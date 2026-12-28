@@ -667,3 +667,6 @@ body[data-page="publications"] .pub-category-item[data-category-card="domestic"]
   body[data-page="publications"] .pub-category-item{border-right:0;border-bottom:1px solid #dce3ec}
   body[data-page="publications"] .pub-category-item:last-child{border-bottom:0}
 }
+
+/* Home contact and CV buttons: quieter typography, unchanged touch targets. */
+body[data-page="index"] .career-panel .profile-links .button{font-size:11px}
