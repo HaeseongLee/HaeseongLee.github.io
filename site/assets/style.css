@@ -668,5 +668,7 @@ body[data-page="publications"] .pub-category-item[data-category-card="domestic"]
   body[data-page="publications"] .pub-category-item:last-child{border-bottom:0}
 }
 
-/* Home contact and CV buttons: quieter typography, unchanged touch targets. */
-body[data-page="index"] .career-panel .profile-links .button{font-size:11px}
+/* Home contact and CV buttons: compact, full-width row. */
+body[data-page="index"] .career-panel .profile-links{display:flex;gap:6px;align-items:stretch}
+body[data-page="index"] .career-panel .profile-links .button{flex:1 1 auto;min-height:30px;padding:4px 6px;font-size:11px}
+@media(max-width:360px){body[data-page="index"] .career-panel .profile-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
