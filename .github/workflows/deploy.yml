@@ -20,6 +20,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Generate downloadable academic CV
+        shell: bash
+        run: |
+          set -euo pipefail
+          BROWSER="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          "$BROWSER" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --no-pdf-header-footer --virtual-time-budget=3500 --run-all-compositor-stages-before-draw --print-to-pdf="$PWD/site/assets/Haeseong_Lee_CV.pdf" "file://$PWD/site/cv.html"
+          test -s site/assets/Haeseong_Lee_CV.pdf
+          test "$(head -c 4 site/assets/Haeseong_Lee_CV.pdf)" = "%PDF"
       - name: Deploy static academic profile
         uses: JamesIves/github-pages-deploy-action@v4
         with:
