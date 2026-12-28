@@ -1,85 +1,68 @@
-/* A4 academic CV, based on the user's supplied two-column LaTeX reference.
- * Screen and print share identical document markup and font faces. */
+/* Academic CV: ordered, left-labelled sections, shared by screen and A4 print. */
 body[data-page="cv"],body[data-page="about"]{background:#f5f7f9}
 .cv-page-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .academic-cv{
- --cv-ink:#141414;--cv-heading:#374c5a;--cv-rule:#405667;
+ --cv-ink:#171b20;--cv-heading:#243246;--cv-rule:#b6c0ca;
  width:min(210mm,calc(100% - 40px));margin:30px auto 46px;
- padding:10.7mm 10mm;min-height:297mm;background:#fff;box-shadow:0 6px 24px rgba(32,48,70,.10);
- border:1px solid #e1e5eb;color:var(--cv-ink);
- font-family:"Academic Roman","Latin Modern Roman","Times New Roman",serif;
- font-size:9.6pt;line-height:1.22;font-weight:400;
- box-sizing:border-box;display:grid;grid-template-columns:51mm minmax(0,1fr);column-gap:6mm;align-items:stretch;
+ padding:13mm 12mm;min-height:297mm;background:#fff;box-shadow:0 6px 24px rgba(32,48,70,.10);
+ border:1px solid #e1e5eb;color:var(--cv-ink);font-family:"Academic Roman","Latin Modern Roman","Times New Roman",serif;
+ font-size:10.3pt;line-height:1.28;font-weight:400;box-sizing:border-box;
 }
 .academic-cv *{box-sizing:border-box}
-.academic-cv .cv-paper-sidebar{padding:0 4.5mm 0 0;border-right:.7pt solid var(--cv-rule);min-width:0}
-.academic-cv .cv-name{text-align:center;font-size:14pt;line-height:1.15;font-weight:700;margin:1.2mm 0 2.8mm}
-.academic-cv .cv-contact{text-align:center;font-size:9pt;line-height:1.22;color:var(--cv-ink);overflow-wrap:anywhere;margin:0 0 8.2mm}
-.academic-cv .cv-contact a{color:var(--cv-heading)}
-.academic-cv a{color:inherit;text-decoration:none;text-underline-offset:2px}
-.academic-cv a:hover{color:#254e7a;text-decoration:underline}
-.academic-cv .cv-sidebar-section{margin:0 0 5mm}
-.academic-cv h2{font-family:inherit;letter-spacing:0;color:var(--cv-heading);font-size:14pt;line-height:1.15;font-weight:700;margin:0 0 2.2mm;padding:0}
-.academic-cv .cv-sidebar-section h2{font-size:13pt;margin:0 0 2.1mm}
-.academic-cv .cv-interest-list{padding:0 0 0 3.3mm;margin:0;list-style:circle}
-.academic-cv .cv-interest-list li{padding:0;margin:0 0 .2mm}
-.academic-cv .cv-appointment{margin:0 0 3.2mm;break-inside:avoid;page-break-inside:avoid}
-.academic-cv .cv-appointment time{display:block;color:var(--cv-heading);font-size:8.8pt;font-weight:400;margin-bottom:.55mm;font-variant-numeric:tabular-nums}
-.academic-cv .cv-appointment strong{display:block;font-size:9.6pt;line-height:1.18;color:#141414}
-.academic-cv .cv-appointment .cv-role,.academic-cv .cv-appointment .cv-affiliation{display:block;color:#53616a;line-height:1.18;margin-top:.35mm}
-.academic-cv .cv-appointment .cv-advisor,.academic-cv .cv-appointment .cv-thesis{display:block;font-size:8.25pt;line-height:1.23;color:#485661;margin-top:1.1mm}
-.academic-cv .cv-appointment .cv-thesis a{text-decoration:underline;text-decoration-color:#abb7bf}
-.academic-cv .cv-paper-main{min-width:0;overflow-wrap:break-word}
-.academic-cv .cv-paper-section{margin:0 0 4.6mm;padding:0;border:0}
-.academic-cv .cv-paper-section h2{break-after:avoid;page-break-after:avoid}
-.academic-cv .cv-project-list,.academic-cv .cv-publication-list,.academic-cv .cv-plain-list{margin:0;padding:0;list-style:none;color:var(--cv-ink)}
-.academic-cv .cv-project{display:grid;grid-template-columns:24mm minmax(0,1fr);gap:1.45mm;margin:0 0 1.8mm;break-inside:avoid;page-break-inside:avoid}
-.academic-cv .cv-project time,.academic-cv .cv-plain-list time{color:var(--cv-heading);font-size:9.2pt}
-.academic-cv .cv-publication{margin:0 0 1.7mm;padding:0 0 0 6.7mm;text-indent:-6.7mm;break-inside:avoid;page-break-inside:avoid}
-.academic-cv .cv-first-author{text-decoration:underline;text-underline-offset:1.2px}
-.academic-cv .cv-paper-role{color:#243747;font-size:9.15pt}
-.academic-cv .cv-plain-list li{margin:0 0 1.6mm;break-inside:avoid;page-break-inside:avoid}
-.academic-cv .cv-translation-note{font-size:8.1pt;color:#51616d;line-height:1.22;margin:-2mm 0 3.9mm;break-inside:avoid}
-.academic-cv .cv-last-updated{text-align:center;color:var(--cv-heading);font-size:9.1pt;margin:5mm 0 0;break-inside:avoid}
+.academic-cv p,.academic-cv h2,.academic-cv h3{font-family:inherit;margin:0;letter-spacing:0}
+.academic-cv a{color:#214a78;text-decoration:none;text-underline-offset:2px}
+.academic-cv a:hover{text-decoration:underline}
+.academic-cv .cv-document-header{margin:0 0 7mm;padding:0 0 3.5mm;border-bottom:1pt solid var(--cv-heading);break-after:avoid;page-break-after:avoid}
+.academic-cv .cv-name{text-align:left;font-size:21pt;line-height:1.14;font-weight:700;color:#172338}
+.academic-cv .cv-section-row{display:flow-root;margin:0 0 5mm;padding:0;break-inside:auto}
+.academic-cv .cv-section-label{float:left;width:31mm;padding:0 3mm 0 0;margin:0;color:var(--cv-heading);font-size:10.6pt;line-height:1.22;font-weight:700;text-align:left;break-after:avoid;page-break-after:avoid}
+.academic-cv .cv-section-content{margin-left:34mm;padding:0 0 0 4mm;border-left:.55pt solid var(--cv-rule);min-width:0;overflow-wrap:break-word}
+.academic-cv .cv-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4mm;line-height:1.35;break-inside:avoid}
+.academic-cv .cv-contact-grid p{overflow-wrap:anywhere}
+.academic-cv .cv-contact-grid em{font-weight:400}
+.academic-cv .cv-dated{margin:0 0 2.8mm;break-inside:avoid;page-break-inside:avoid}
+.academic-cv .cv-dated:last-child{margin-bottom:0}
+.academic-cv .cv-dated-head{display:flex;align-items:baseline;justify-content:space-between;gap:3mm;line-height:1.24}
+.academic-cv .cv-dated-head strong{font-weight:700}
+.academic-cv .cv-dated-head time{flex:none;white-space:nowrap;font-size:9.6pt;color:#34465b;font-variant-numeric:tabular-nums}
+.academic-cv .cv-subline{line-height:1.25;color:#303b46;margin:.3mm 0 0}
+.academic-cv .cv-detail-list{list-style:disc;padding-left:4.4mm;margin:1mm 0 0}
+.academic-cv .cv-detail-list li{margin:.35mm 0;line-height:1.27}
+.academic-cv .cv-research-description{margin:1mm 0 0}
+.academic-cv .cv-pub-group{margin:0 0 3.1mm}
+.academic-cv .cv-pub-group:last-child{margin-bottom:0}
+.academic-cv .cv-pub-group h3{color:#202e3e;font-weight:700;font-size:10.5pt;line-height:1.3;margin:0 0 1.5mm;break-after:avoid;page-break-after:avoid}
+.academic-cv .cv-citations{list-style:none;padding:0;margin:0}
+.academic-cv .cv-citation{display:grid;grid-template-columns:10mm minmax(0,1fr);gap:1.3mm;margin:0 0 1.7mm;break-inside:avoid;page-break-inside:avoid;line-height:1.26}
+.academic-cv .cv-citation-number{color:#34465b;font-size:9.6pt;text-align:right;white-space:nowrap}
+.academic-cv .cv-citation a{color:inherit}
+.academic-cv .cv-citation-note{font-size:9.5pt;color:#34465b}
+.academic-cv .cv-translation-note{font-size:8.9pt;color:#526276;margin-top:1.7mm;break-inside:avoid}
+.academic-cv .cv-last-updated{text-align:right;color:#526276;font-size:9pt;margin:5mm 0 0;break-inside:avoid}
 @media screen and (max-width:720px){
  .cv-page-actions{justify-content:flex-start}
- .academic-cv{width:calc(100% - 28px);margin:20px auto 28px;padding:24px 20px;display:block;min-height:0;font-size:11pt;line-height:1.35}
- .academic-cv .cv-paper-sidebar{border-right:0;border-bottom:1px solid var(--cv-rule);padding:0 0 8px;margin:0 0 22px}
- .academic-cv .cv-name{font-size:17pt}
- .academic-cv .cv-contact{font-size:10pt;margin-bottom:6mm}
- .academic-cv .cv-appointment time,.academic-cv .cv-appointment .cv-role,.academic-cv .cv-appointment .cv-affiliation{font-size:10pt}
- .academic-cv .cv-appointment strong{font-size:11pt}
- .academic-cv .cv-appointment .cv-advisor,.academic-cv .cv-appointment .cv-thesis{font-size:9.5pt}
- .academic-cv .cv-paper-section{margin-bottom:6mm}
- .academic-cv .cv-project{grid-template-columns:22mm minmax(0,1fr);gap:2mm}
- .academic-cv .cv-publication{margin-bottom:2.5mm}
+ .academic-cv{width:calc(100% - 28px);margin:20px auto 28px;padding:24px 20px;min-height:0;font-size:11pt;line-height:1.36}
+ .academic-cv .cv-name{font-size:20pt}
+ .academic-cv .cv-section-row{margin-bottom:6mm}
+ .academic-cv .cv-section-label{float:none;width:auto;margin:0 0 2mm;padding:0;font-size:11pt}
+ .academic-cv .cv-section-content{margin-left:0;padding-left:3mm}
+ .academic-cv .cv-contact-grid{grid-template-columns:1fr;gap:1.6mm}
+ .academic-cv .cv-dated-head{flex-wrap:wrap;gap:1mm 3mm}
+ .academic-cv .cv-dated-head time{font-size:10pt}
+ .academic-cv .cv-pub-group h3{font-size:11pt}
+ .academic-cv .cv-citation{grid-template-columns:9mm minmax(0,1fr);gap:1.5mm;margin-bottom:2.2mm}
 }
-@page{size:A4 portrait;margin:10.7mm 10mm 10mm}
+@page{size:A4 portrait;margin:13mm 12mm}
 @media print{
- html,body[data-page="cv"],body[data-page="about"]{background:white!important;color:#141414!important;font-size:9.6pt!important;line-height:1.22!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important}
+ html,body[data-page="cv"],body[data-page="about"]{background:white!important;color:#171b20!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important}
  body[data-page="cv"] #header,body[data-page="cv"] #footer,body[data-page="cv"] .page-intro,body[data-page="cv"] .skip-link,
  body[data-page="about"] #header,body[data-page="about"] #footer,body[data-page="about"] .page-intro,body[data-page="about"] .skip-link{display:none!important}
  #main{display:block!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important}
- .academic-cv{display:block;width:auto;min-height:0;margin:0;padding:0;box-shadow:none;border:0;background:white;font-size:9.6pt;line-height:1.22;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .academic-cv .cv-paper-sidebar{position:fixed;left:0;top:0;bottom:0;height:276.3mm;width:51mm;padding:0 4.5mm 0 0;border-right:.7pt solid var(--cv-rule);border-bottom:0;margin:0;overflow:visible}
- .academic-cv .cv-paper-main{margin-left:57mm;min-width:0}
- .academic-cv .cv-paper-section{break-inside:auto}
- .academic-cv .cv-paper-section h2{break-after:avoid;page-break-after:avoid}
- .academic-cv .cv-publication,.academic-cv .cv-project,.academic-cv .cv-plain-list li{break-inside:avoid;page-break-inside:avoid}
- .academic-cv a{color:inherit;text-decoration:none}
- .academic-cv .cv-thesis a{text-decoration:underline}
+ .academic-cv{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;border:0;background:white;font-size:10.3pt;line-height:1.28;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .academic-cv .cv-section-row{margin-bottom:4.4mm}
+ .academic-cv .cv-section-label{float:left}
+ .academic-cv .cv-section-content{break-inside:auto;orphans:2;widows:2}
+ .academic-cv .cv-dated,.academic-cv .cv-citation{break-inside:avoid;page-break-inside:avoid}
+ .academic-cv .cv-pub-group h3{break-after:avoid;page-break-after:avoid}
+ .academic-cv .cv-last-updated{margin-top:3mm}
 }
-
-/* Repeated publication headings in multipage PDFs; discreet list markers. */
-.academic-cv .cv-name-degree{display:block;font-size:10.7pt;font-weight:400;margin-top:.9mm;color:var(--cv-heading)}
-.academic-cv .cv-interest-list{list-style:none;padding:0;font-size:9.1pt;line-height:1.23}
-.academic-cv .cv-interest-list li{position:relative;padding-left:3.1mm}
-.academic-cv .cv-interest-list li:before{content:"";position:absolute;left:.3mm;top:.53em;width:1mm;height:1mm;border:.5pt solid var(--cv-heading);border-radius:50%}
-.academic-cv .cv-publication-table{border-collapse:collapse;border:0;width:100%;table-layout:fixed;color:var(--cv-ink);font:inherit;background:white}
-.academic-cv .cv-publication-table th{font:inherit;text-align:left;padding:0;background:white;border:0}
-.academic-cv .cv-publication-table td{border:0;background:white;vertical-align:top;padding:0 0 1.7mm 6.7mm;text-indent:-6.7mm;font:inherit}
-.academic-cv .cv-publication-table tr{break-inside:avoid;page-break-inside:avoid}
-@media print{.academic-cv .cv-publication-table thead{display:table-header-group}.academic-cv .cv-publication-table tbody{display:table-row-group}}
-
-/* Keep current two-page CV compact without shrinking the text. Longer future CVs flow naturally. */
-@media print{.academic-cv .cv-paper-section{margin-bottom:3.8mm}.academic-cv .cv-publication-table td{padding-bottom:1.2mm}.academic-cv .cv-last-updated{margin-top:2.5mm}}
