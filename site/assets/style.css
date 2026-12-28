@@ -453,3 +453,47 @@ html[lang=en] .credo:not(.credo-full)>p:first-child,.credo:not(.credo-full)>p:fi
 .edu-card .edu-note{margin-top:5px;font-size:.78rem}
 @media(max-width:890px){.industry-banner{grid-template-columns:1fr;gap:19px}.industry-partners .partner-list{grid-template-columns:repeat(2,minmax(0,1fr))}.home-teaching>div{grid-template-columns:140px minmax(0,1fr)}}
 @media(max-width:620px){.credo:not(.credo-full){padding:9px 12px;max-width:100%}.credo:not(.credo-full) .credo-line{display:inline}.home-teaching>div{grid-template-columns:83px minmax(0,1fr);gap:9px}.industry-banner{padding:18px}.project-totals>div{padding:11px 12px}.project-totals strong{font-size:2.35rem}.industry-partners .partner-list a{flex-wrap:wrap;gap:4px}.publication .citation-metric{min-height:59px}.publication .citation-unverified{min-height:46px}}
+
+/* Academic timeline, aligned Home records, and full-width publication content. */
+body[data-page="index"] .career-panel{padding:16px 19px 14px}
+body[data-page="index"] .career-list .career-entry{grid-template-columns:115px minmax(0,1fr);gap:12px;padding:12px 0;align-items:start}
+body[data-page="index"] .career-entry time{color:#355d8a;font-size:.83rem;font-weight:680;line-height:1.55}
+body[data-page="index"] .career-entry-main h3{color:var(--navy);font-size:1rem;font-weight:720;line-height:1.4;margin:0 0 3px}
+body[data-page="index"] .career-entry-main .career-role{font-size:.9rem;font-weight:500;line-height:1.4;color:#586779;margin:0}
+body[data-page="index"] .career-entry-main .career-affiliation{font-size:.82rem;line-height:1.4;color:#697688;margin-top:2px}
+body[data-page="index"] .career-entry-main .detail{font-size:.79rem;line-height:1.5;color:#657385;margin-top:6px}
+body[data-page="index"] .career-entry-main .thesis-compact{padding:7px 9px;margin-top:7px}
+body[data-page="index"] .career-entry-main .thesis-compact .text-link{font-size:.78rem;line-height:1.45;font-weight:550;overflow-wrap:break-word}
+body[data-page="index"] .record-section .section-heading{align-items:center;justify-content:space-between;gap:12px;min-height:42px;margin-bottom:16px}
+body[data-page="index"] .record-section .section-heading h2{margin:0;line-height:1.25}
+body[data-page="index"] .record-section .section-heading>a{flex-shrink:0;white-space:nowrap;align-self:center}
+body[data-page="publications"] .publication{grid-template-columns:92px minmax(0,1fr);gap:16px}
+body[data-page="publications"] .publication .pub-content{grid-column:2;grid-row:1}
+body[data-page="publications"] .publication .pub-venue{grid-column:1;grid-row:1}
+.media-resources{margin-top:40px;border-top:1px solid var(--line);padding-top:24px}
+.media-resources h2{font-size:1.4rem;color:var(--navy);margin:0 0 15px}
+.media-resource{display:flex;justify-content:space-between;gap:20px;align-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;padding:18px}
+.media-resource h3{font-size:1rem;line-height:1.5;margin:0;color:#173653}
+.media-resource p{margin:5px 0 0;font-size:.83rem;color:#68778a}
+.media-resource-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;flex-shrink:0;max-width:46%}
+.edu-card .project-media-visual{aspect-ratio:4/3;background:#f5f7fa}
+.edu-card .project-media-visual img{object-fit:contain}
+@media (max-width:900px){
+ body[data-page="index"] .record-section .section-heading{min-height:0;flex-direction:row;align-items:center}
+ body[data-page="index"] .career-list .career-entry{grid-template-columns:115px minmax(0,1fr)}
+ body[data-page="publications"] .publication{grid-template-columns:82px minmax(0,1fr);gap:12px}
+}
+@media (max-width:620px){
+ body[data-page="index"] .career-panel{padding:14px}
+ body[data-page="index"] .career-list .career-entry{grid-template-columns:85px minmax(0,1fr);gap:10px;padding:11px 0}
+ body[data-page="index"] .career-entry-main h3{font-size:.94rem}
+ body[data-page="index"] .career-entry-main .career-role{font-size:.86rem}
+ body[data-page="index"] .record-section .section-heading{gap:9px}
+ body[data-page="index"] .record-section .section-heading h2{font-size:1.3rem}
+ body[data-page="index"] .record-section .section-heading>a{font-size:.78rem}
+ body[data-page="publications"] .publication{grid-template-columns:minmax(0,1fr);gap:10px}
+ body[data-page="publications"] .publication .pub-venue{grid-column:1;grid-row:1}
+ body[data-page="publications"] .publication .pub-content{grid-column:1;grid-row:2}
+ .media-resource{align-items:flex-start;flex-direction:column;gap:12px;padding:14px}
+ .media-resource-links{justify-content:flex-start;max-width:none}
+}
