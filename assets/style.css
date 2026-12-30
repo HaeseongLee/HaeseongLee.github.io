@@ -741,3 +741,8 @@ body[data-page="index"] .profile-identity .portrait{width:175px}
 @media(max-width:890px){body[data-page="index"] .profile-identity .portrait{width:165px}}
 @media(max-width:580px){body[data-page="index"] .profile-identity .portrait{width:120px}}
 @media(max-width:350px){body[data-page="index"] .profile-identity .portrait{width:103px}}
+
+/* Home name: relaxed Latin letter spacing and a subordinate degree. */
+body[data-page="index"] .name-line h1{letter-spacing:.018em}
+body[data-page="index"] .name-line .name-degree{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:0;white-space:nowrap;vertical-align:baseline}
+@media(max-width:580px){body[data-page="index"] .name-line h1{letter-spacing:.01em}}
