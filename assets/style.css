@@ -758,3 +758,10 @@ body[data-page="index"] .profile-identity .profile-affiliation{white-space:nowra
  body[data-page="index"] .profile-identity .profile-affiliation{grid-column:1/-1;grid-row:2;margin:6px 0 0}
  body[data-page="index"] .profile-identity .profile-position{grid-column:1/-1;grid-row:3;margin-top:0}
 }
+
+/* Home identity: strong English name; restrained degree, Korean name, and affiliation. */
+body[data-page="index"] .name-line h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;color:#142b4b}
+body[data-page="index"] .name-line .name-degree,body[data-page="index"] .name-line .name-ko{font-family:Inter,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-size:clamp(11px,.50em,18px);font-weight:450;color:#657286;letter-spacing:0;vertical-align:baseline}
+body[data-page="index"] .name-line .name-ko{margin-left:.32em}
+body[data-page="index"] .profile-identity .profile-affiliation{font-family:Inter,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;font-weight:500;color:#58677a;letter-spacing:-.018em}
+body[data-page="index"] .profile-identity .profile-position{font-weight:450;color:#657286}
