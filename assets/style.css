@@ -746,3 +746,15 @@ body[data-page="index"] .profile-identity .portrait{width:175px}
 body[data-page="index"] .name-line h1{letter-spacing:.018em}
 body[data-page="index"] .name-line .name-degree{display:inline-block;font-size:.62em;font-weight:600;letter-spacing:0;white-space:nowrap;vertical-align:baseline}
 @media(max-width:580px){body[data-page="index"] .name-line h1{letter-spacing:.01em}}
+
+/* Home affiliation: one readable line, with full-width placement when space is tight. */
+body[data-page="index"] .identity-text{container-type:inline-size}
+body[data-page="index"] .profile-identity .profile-affiliation{white-space:nowrap;font-size:.85rem;font-size:min(.99rem,3.05cqi);letter-spacing:-.025em;line-height:1.4}
+@media(max-width:650px),(min-width:891px) and (max-width:1150px){
+ body[data-page="index"] .profile-identity{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:4px;container-type:inline-size}
+ body[data-page="index"] .identity-text{display:contents}
+ body[data-page="index"] .profile-identity .portrait{grid-column:1;grid-row:1}
+ body[data-page="index"] .profile-identity .name-line{grid-column:2;grid-row:1;min-width:0}
+ body[data-page="index"] .profile-identity .profile-affiliation{grid-column:1/-1;grid-row:2;margin:6px 0 0}
+ body[data-page="index"] .profile-identity .profile-position{grid-column:1/-1;grid-row:3;margin-top:0}
+}
